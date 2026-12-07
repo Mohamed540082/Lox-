@@ -4,12 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0b1020" />
-  <title>ستيكمان ستوديو — فيديو أبيض وأسود بصوتك</title>
+  <title>ستيكمان ستوديو — صانع ستوري درامي بصوتك</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
     :root {
       --bg: #0b1020;
-      --panel: #121b2e;
       --line: #27334b;
       --text: #f2f4f8;
       --muted: #a6b0c3;
@@ -49,9 +48,9 @@
     .brand small { color: var(--muted); font-size: 11px; margin-top: 3px; }
     .top-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
-    .intro { max-width: 860px; padding: 24px 0 18px; }
+    .intro { max-width: 860px; padding: 22px 0 16px; }
     .eyebrow { color: var(--cyan); font-weight: 700; font-size: 12px; }
-    .intro h1 { font-size: clamp(28px, 4.5vw, 46px); line-height: 1.2; margin: 8px 0; }
+    .intro h1 { font-size: clamp(28px, 4.5vw, 44px); line-height: 1.2; margin: 8px 0; }
     .intro h1 em { font-style: normal; color: var(--yellow); }
     .intro p { color: var(--muted); font-size: 13px; margin: 0; }
 
@@ -74,20 +73,24 @@
     }
     textarea:focus, select:focus, input:focus { border-color: var(--cyan); }
 
-    .audio-master-box {
+    .media-box {
       border: 1px dashed #4a6082;
       background: #0b1220;
       border-radius: 13px;
-      padding: 13px;
+      padding: 12px;
       display: grid;
-      gap: 10px;
+      gap: 9px;
     }
-    .audio-master-box.has-audio { border-style: solid; border-color: #9dffce66; }
-    .audio-info-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .audio-status { font-size: 12px; color: var(--muted); }
-    .audio-status.ready { color: var(--green); font-weight: 600; }
+    .media-box.ready-box { border-style: solid; border-color: #9dffce66; }
+    .info-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .status-line { font-size: 12px; color: var(--muted); }
+    .status-line.ready { color: var(--green); font-weight: 600; }
     .audio-preview-player { width: 100%; height: 34px; display: none; }
     .audio-preview-player.show { display: block; }
+
+    .bg-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; }
+    .range-wrap { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
+    .range-wrap input[type="range"] { flex: 1; accent-color: var(--cyan); }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 10px 0; }
     .check-line { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin: 10px 0; cursor: pointer; }
@@ -98,17 +101,20 @@
       padding: 10px 14px; font-weight: 700; font-size: 12px;
       transition: transform .14s, filter .14s;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      text-decoration: none;
     }
     .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
     .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
     .btn-primary { background: linear-gradient(110deg, var(--cyan), #82b9ff); color: #0b1522; }
     .btn-secondary { background: #ffffff0c; border: 1px solid var(--line); color: var(--text); }
     .btn-bw-solid { background: #ffffff; color: #000000; border: 1px solid #ffffff; }
+    .btn-green { background: linear-gradient(110deg, #9dffce, #6be2e9); color: #082019; }
     .btn-small { font-size: 11px; padding: 7px 10px; }
     .btn-xs {
-      font: inherit; font-size: 11px; padding: 5px 9px; border-radius: 8px;
+      font: inherit; font-size: 11px; padding: 4px 9px; border-radius: 8px;
       border: 1px solid var(--line); background: #ffffff0a; color: var(--text); cursor: pointer;
     }
+    .btn-xs:hover { border-color: var(--cyan); }
     .btn-xs.recording { background: #ff5e5e25; border-color: #ff6b6b; color: #ffb4b4; }
     .btn-xs.danger { color: var(--danger); border-color: #ff7e7e44; }
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -124,7 +130,8 @@
       padding: 11px; display: grid; gap: 8px;
     }
     .scene-card.active-scene { border-color: var(--cyan); box-shadow: 0 0 0 1px #6be2e944; }
-    .scene-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .scene-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .scene-top-actions { display: flex; gap: 6px; align-items: center; }
     .scene-num { font-size: 11px; font-weight: 700; color: var(--yellow); }
     .scene-time-pill { font-size: 10px; color: var(--cyan); background: #6be2e914; padding: 2px 8px; border-radius: 20px; }
     .scene-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
@@ -139,18 +146,35 @@
       background: #000; border: 1px solid #35435c; border-radius: 12px;
       overflow: hidden; display: grid; place-items: center; min-height: 360px;
     }
-    .canvas-wrap canvas { max-width: 100%; max-height: 62vh; width: auto; height: auto; display: block; }
+    .canvas-wrap canvas { max-width: 100%; max-height: 58vh; width: auto; height: auto; display: block; }
     .time-bar { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 8px; }
     .preview-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    .preview-actions .btn { flex: 1; min-width: 120px; }
+    .preview-actions .btn { flex: 1; min-width: 115px; }
     .status-box { margin-top: 10px; padding-top: 10px; border-top: 1px solid #ffffff12; font-size: 11px; color: var(--cyan); min-height: 32px; }
     .status-box.error { color: var(--danger); }
+
+    .export-ready-box {
+      margin-top: 12px;
+      border: 1px solid #9dffce55;
+      background: #0b1623;
+      border-radius: 12px;
+      padding: 12px;
+      display: none;
+      gap: 10px;
+    }
+    .export-ready-box.show { display: grid; }
+    .export-ready-box video {
+      width: 100%;
+      max-height: 260px;
+      border-radius: 9px;
+      background: #000;
+    }
 
     @media(max-width: 920px) {
       .shell { padding: 0 12px 36px; }
       .workspace { grid-template-columns: 1fr; }
       .panel-preview { position: static; order: -1; }
-      .grid-2 { grid-template-columns: 1fr; }
+      .grid-2, .bg-options { grid-template-columns: 1fr; }
       .scene-meta { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
@@ -162,7 +186,7 @@
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 48 48"><circle cx="24" cy="9" r="5"/><path d="M24 15v14m0-9-10 8m10-8 10 7m-10 2-8 12m8-12 9 12"/></svg>
         </span>
-        <span><b>ستيكمان ستوديو</b><small>أبيض وأسود فقط · تحركات مع الكلام · بلا موسيقى</small></span>
+        <span><b>ستيكمان ستوديو</b><small>صانع الستوري الدرامي · حفظ مع الصور والفيديوهات · بلا موسيقى</small></span>
       </div>
       <div class="top-tools">
         <button id="saveProjectBtn" class="btn btn-small btn-secondary" type="button">💾 حفظ المشروع</button>
@@ -174,19 +198,19 @@
     </header>
 
     <section class="intro">
-      <div class="eyebrow">100% محلي ومجاني · تحركات تفاعلية باليدين والراس مع الكلام · صوتك ملتصق بالفيديو</div>
-      <h1>عطي الصوت والكلام كتابة،<br><em>والستيكمان يتحرك ويتكلم.</em></h1>
-      <p>ارفع صوتك أو سجّلو، اكتب النص، والستيكمان غادي يتحرك باليدين والراس والجسم مع كلامك ويتوقف فاش تسكت، وأي تعديل تديرو كيبقى الصوت ملتصق مع الفيديو حتى التصدير.</p>
+      <div class="eyebrow">ستوري درامي 9:16 HD · كلام سطر بسطر تحت الشخصيات · حفظ كامل بالمدة الحقيقية</div>
+      <h1>عطي الصوت والنص ديالك،<br><em>وخرّج ستوري درامي جاهز.</em></h1>
+      <p>ارفع صوتك أو سجّلو، زيد صورة فالخلفية، واكتب الكلام ديالك. الفيديوهات كتحفظ بالمدة الحقيقية (ما بقاش مشكل 0 ثانية)، وبصيغة MP4/WebM جاهزة للحفظ مع الصور والفيديوهات والنشر كستوري.</p>
     </section>
 
     <section class="workspace">
       <div class="panel">
-        <!-- 1. الصوت الكامل للفيديو -->
+        <!-- 1. الصوت الكامل -->
         <div class="block">
           <label class="lbl">1) الصوت ديالك (كيبقى ملتصق مع الفيديو في التعديل والتصدير)</label>
-          <div id="masterAudioBox" class="audio-master-box">
-            <div class="audio-info-row">
-              <span id="audioStatusText" class="audio-status">مازال ما عطيتيش صوت. ارفع ملف صوتي أو سجّل بالميكروفون.</span>
+          <div id="masterAudioBox" class="media-box">
+            <div class="info-row">
+              <span id="audioStatusText" class="status-line">مازال ما عطيتيش صوت. ارفع ملف صوتي أو سجّل بالميكروفون.</span>
               <span id="audioDurationBadge" class="scene-time-pill">00:00</span>
             </div>
             <div class="btn-row">
@@ -201,14 +225,47 @@
           </div>
         </div>
 
-        <!-- 2. الكلام كتابة -->
+        <!-- 2. صورة الخلفية -->
         <div class="block">
-          <label class="lbl" for="scriptInput">2) الكلام كتابة (كل سطر = مشهد)</label>
-          <textarea id="scriptInput" rows="4" placeholder="اكتب كل جملة في سطر.
-مثال لحوار شخصيتين (اختياري تكتب 1: أو 2: في بداية السطر):
-1: السلام عليكم، واش وجدتي الفيديو؟
-2: إيه، راه كيتقاد دابا بالصوت والستيكمان!
-1: واعر بزاف، وكيتحرك مع الهضرة نيشان!"></textarea>
+          <label class="lbl">2) صورة الخلفية (اختياري — كتحفظ داخل الفيديو)</label>
+          <div id="bgBox" class="media-box">
+            <div class="info-row">
+              <span id="bgStatusText" class="status-line">بلا صورة خلفية (خلفية صافية أبيض أو أسود).</span>
+              <div class="btn-row">
+                <label class="btn btn-secondary btn-small" style="cursor:pointer">
+                  🖼 اختيار صورة للخلفية
+                  <input id="bgImageInput" type="file" accept="image/*" hidden />
+                </label>
+                <button id="clearBgBtn" class="btn btn-secondary btn-small" type="button" hidden>مسح الصورة</button>
+              </div>
+            </div>
+            <div class="bg-options">
+              <div>
+                <label class="lbl-sm" for="bgFilterMode">نمط الصورة</label>
+                <select id="bgFilterMode">
+                  <option value="bw-contrast" selected>أبيض وأسود درامي (مقترح)</option>
+                  <option value="bw-soft">أبيض وأسود ناعم</option>
+                  <option value="original">الصورة الأصلية بألوانها</option>
+                </select>
+              </div>
+              <div>
+                <label class="lbl-sm" for="bgOverlayRange">تظليل الخلفية لوضوح الستيكمان (<span id="bgOverlayVal">45%</span>)</label>
+                <div class="range-wrap">
+                  <input id="bgOverlayRange" type="range" min="0" max="85" value="45" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. الكلام كتابة والإعدادات -->
+        <div class="block">
+          <label class="lbl" for="scriptInput">3) الكلام كتابة (كل سطر = مشهد — كيتحدّث تلقائياً)</label>
+          <textarea id="scriptInput" rows="4" placeholder="اكتب كل جملة في سطر (يمكنك كتابة 1: أو 2: لتحديد الشخصية).
+مثال درامي:
+1: علاش ما قلتيش ليا الحقيقة من الأول؟
+2: كنت خايف نخسرك إلى عرفتي كلشي!
+1: ولكن السكوت ديالك جرحني كثر من أي كلمة..."></textarea>
 
           <div class="grid-2">
             <div>
@@ -219,55 +276,64 @@
               </select>
             </div>
             <div>
-              <label class="lbl-sm" for="bwMode">الألوان (أبيض وأسود فقط)</label>
+              <label class="lbl-sm" for="bwMode">لون الستيكمان</label>
               <select id="bwMode">
-                <option value="white-on-black" selected>ستيكمان أبيض / خلفية سوداء</option>
-                <option value="black-on-white">ستيكمان أسود / خلفية بيضاء</option>
+                <option value="white-on-black" selected>ستيكمان أبيض / خلفية داكنة</option>
+                <option value="black-on-white">ستيكمان أسود / خلفية فاتحة</option>
               </select>
             </div>
             <div>
-              <label class="lbl-sm" for="aspectRatio">أبعاد الفيديو</label>
+              <label class="lbl-sm" for="aspectRatio">شكل الفيديو</label>
               <select id="aspectRatio">
-                <option value="9:16" selected>9:16 (شورتس / تيك توك)</option>
-                <option value="16:9">16:9 (يوتيوب أفقي)</option>
+                <option value="9:16" selected>9:16 (على شكل ستوري / تيك توك)</option>
+                <option value="16:9">16:9 (أفقي يوتيوب)</option>
                 <option value="1:1">1:1 (مربع)</option>
               </select>
             </div>
             <div>
-              <label class="lbl-sm" for="motionLevel">تحركات الستيكمان مع الكلام</label>
+              <label class="lbl-sm" for="motionLevel">أسلوب الحركة مع الكلام</label>
               <select id="motionLevel">
-                <option value="energetic" selected>حركة حماسية واضحة</option>
-                <option value="normal">حركة طبيعية متوازنة</option>
-                <option value="calm">حركة خفيفة</option>
+                <option value="dramatic" selected>حركة درامية سلسة ومعبّرة</option>
+                <option value="normal">حركة طبيعية هادئة</option>
+                <option value="calm">حركة خفيفة جداً</option>
               </select>
             </div>
           </div>
 
-          <label class="check-line">
-            <input type="checkbox" id="showCaptions" checked />
-            <span>إظهار الكلام مكتوباً أسفل الفيديو (أبيض وأسود)</span>
-          </label>
+          <div class="grid-2" style="align-items:center">
+            <label class="check-line" style="margin:0">
+              <input type="checkbox" id="showCaptions" checked />
+              <span>إظهار الكلام تحت الشخصيات</span>
+            </label>
+            <div>
+              <label class="lbl-sm" for="captionMode">أسلوب ظهور الكلام</label>
+              <select id="captionMode">
+                <option value="progressive" selected>يتكتب سطر بسطر مع الكلام</option>
+                <option value="instant">السطر كامل دفعة واحدة</option>
+              </select>
+            </div>
+          </div>
 
-          <div class="btn-row">
+          <div class="btn-row" style="margin-top:10px">
             <button id="buildVideoBtn" class="btn btn-primary" type="button">⚡ قاد المشاهد قد الصوت ديالي</button>
             <button id="refitTimingsBtn" class="btn btn-secondary" type="button">⏱ إعادة ضبط التوقيت قد الصوت</button>
           </div>
-          <small class="hint">إلا بدلتي النص ولا زدتي مشاهد، الصوت اللي عطيتي كيبقى محفوظ وملتصق بالفيديو.</small>
+          <small class="hint">عند تعديل النص أو الإعدادات، الصوت وصورة الخلفية كيبقاو محفوظين وملتصقين بالفيديو.</small>
         </div>
 
-        <!-- 3. تعديل الفيديو -->
+        <!-- 4. تعديل سريع -->
         <div class="block">
-          <label class="lbl" for="editCommandInput">3) تعديل سريع للفيديو (والصوت كيبقى ملتصق)</label>
+          <label class="lbl" for="editCommandInput">4) تعديل سريع للفيديو بالأوامر</label>
           <div class="edit-inline">
-            <input id="editCommandInput" type="text" placeholder="مثال: مشهد 2 غاضب · اقلب الألوان · مشهد 1 لقطة قريبة · الكل يمشي" />
+            <input id="editCommandInput" type="text" placeholder="مثال: مشهد 2 توسل درامي · مشهد 1 غاضب · اقلب الألوان · لقطة قريبة" />
             <button id="applyEditBtn" class="btn btn-secondary" type="button">تعديل</button>
           </div>
         </div>
 
-        <!-- 4. قائمة المشاهد -->
+        <!-- 5. قائمة المشاهد -->
         <div class="block">
           <div class="scenes-head">
-            <strong>4) تعديل المشاهد، الوضعيات، والتعابير</strong>
+            <strong>5) تعديل المشاهد، الوضعيات، والتوقيت</strong>
             <button id="addSceneBtn" class="btn btn-small btn-secondary" type="button">＋ إضافة مشهد</button>
           </div>
           <div id="scenesList" class="scenes-list"></div>
@@ -277,12 +343,12 @@
       <!-- المعاينة والتصدير -->
       <div class="panel panel-preview">
         <div class="preview-top">
-          <span>معاينة الفيديو (ستيكمان أبيض وأسود)</span>
+          <span>معاينة الستوري (سلس ومتزامن)</span>
           <span id="activeIndicator">جاهز</span>
         </div>
 
         <div class="canvas-wrap">
-          <canvas id="previewCanvas" width="540" height="960"></canvas>
+          <canvas id="previewCanvas" width="720" height="1280"></canvas>
         </div>
 
         <div class="time-bar">
@@ -291,12 +357,25 @@
         </div>
 
         <div class="preview-actions">
-          <button id="playBtn" class="btn btn-primary" type="button">▶ تشغيل مع الصوت</button>
+          <button id="playBtn" class="btn btn-primary" type="button">▶ تشغيل من البداية</button>
           <button id="stopBtn" class="btn btn-secondary" type="button">■ إيقاف</button>
-          <button id="exportBtn" class="btn btn-bw-solid" type="button">↓ تحميل الفيديو WebM (مع الصوت)</button>
+          <button id="exportBtn" class="btn btn-bw-solid" type="button">↓ تحميل الفيديو (ستوري كامل)</button>
         </div>
 
-        <div id="statusBox" class="status-box" role="status">ارفع صوتك أو سجّلو، واكتب الكلام باش يتقاد الفيديو قد الصوت.</div>
+        <div id="statusBox" class="status-box" role="status">جاهز. ارفع صوتك (وصورة خلفية إذا بغيتي) وجرّب التشغيل أو التحميل.</div>
+
+        <!-- صندوق الفيديو الجاهز بعد التصدير -->
+        <div id="exportReadyBox" class="export-ready-box">
+          <div class="info-row">
+            <strong style="font-size:12px;color:var(--green)">✓ الفيديو واجد بالصوت والصورة (<span id="exportedDurLabel">00:00</span>)</strong>
+            <span id="exportedFormatLabel" class="scene-time-pill">MP4</span>
+          </div>
+          <video id="exportedVideoEl" controls playsinline></video>
+          <div class="btn-row">
+            <a id="downloadExportedLink" class="btn btn-primary btn-small" style="flex:1">↓ حفظ الفيديو في الجهاز</a>
+            <button id="shareExportedBtn" class="btn btn-green btn-small" type="button" style="flex:1" hidden>📤 حفظ مع الصور / مشاركة ستوري</button>
+          </div>
+        </div>
       </div>
     </section>
   </div>
@@ -304,40 +383,65 @@
   <script>
   (() => {
     const POSES = {
-      idle: 'وقوف + إشارة باليد',
-      explain: 'يشرح بحماس',
-      think: 'يفكر',
-      point_up: 'فكرة / يشير للأعلى',
-      shocked: 'مصدوم / مذهول',
-      angry: 'غاضب / متوتر',
-      celebrate: 'فرح / يحتفل',
+      idle: 'وقوف متفاعل',
+      explain: 'يشرح بدراما',
+      dramatic_plea: 'نداء / توسل درامي',
+      point_accuse: 'إشارة اتهام درامية',
+      head_hold: 'يمسك رأسه بألم / صدمة',
+      think: 'يفكر بعمق',
+      point_up: 'فكرة / تحذير مهم',
+      shocked: 'مصدوم ومتراجع',
+      angry: 'غاضب ومحتد',
+      celebrate: 'فرح / انتصار',
       walk: 'يمشي',
       sit_desk: 'جالس عند طاولة'
     };
 
     const EXPRESSIONS = {
       neutral: 'عادي',
-      happy: 'سعيد',
+      sad: 'حزين / متألم',
       angry: 'غاضب',
-      surprised: 'مندهش',
-      sad: 'حزين',
-      thinking: 'مفكر'
+      surprised: 'مندهش / مصدوم',
+      thinking: 'مفكر / حائر',
+      happy: 'سعيد'
     };
 
     const SHOTS = {
       medium: 'لقطة متوسطة',
-      closeup: 'لقطة قريبة',
+      closeup: 'لقطة قريبة درامية',
       wide: 'لقطة شاملة'
     };
 
+    const POSE_RIGS = {
+      idle:          { torsoLean: 0.03, hipDrop: 0,  headTilt: 0.02, rShoulder: 0.25, rElbow: 0.45, lShoulder: -0.15, lElbow: 0.35, stride: 0.15, sit: 0 },
+      explain:       { torsoLean: 0.10, hipDrop: 2,  headTilt: 0.05, rShoulder: 1.18, rElbow: 0.55, lShoulder: 0.55,  lElbow: 1.05, stride: 0.28, sit: 0 },
+      dramatic_plea: { torsoLean: 0.19, hipDrop: 6,  headTilt: -0.10,rShoulder: 1.38, rElbow: 0.35, lShoulder: 1.15,  lElbow: 0.45, stride: 0.40, sit: 0 },
+      point_accuse:  { torsoLean: 0.24, hipDrop: 5,  headTilt: 0.04, rShoulder: 1.56, rElbow: 0.06, lShoulder: -0.45, lElbow: 0.65, stride: 0.72, sit: 0 },
+      head_hold:     { torsoLean:-0.12, hipDrop: 8,  headTilt: 0.18, rShoulder: 1.85, rElbow: 1.58, lShoulder: 1.72,  lElbow: 1.65, stride: 0.25, sit: 0 },
+      think:         { torsoLean:-0.04, hipDrop: 0,  headTilt:-0.12, rShoulder: 0.48, rElbow: 2.15, lShoulder: -0.20, lElbow: 1.45, stride: 0.18, sit: 0 },
+      point_up:      { torsoLean: 0.06, hipDrop: 0,  headTilt:-0.06, rShoulder: 2.42, rElbow: 0.35, lShoulder: -0.18, lElbow: 0.75, stride: 0.22, sit: 0 },
+      shocked:       { torsoLean:-0.23, hipDrop: 7,  headTilt:-0.14, rShoulder: 2.08, rElbow: 0.85, lShoulder: 1.92,  lElbow: 0.90, stride: 0.62, sit: 0 },
+      angry:         { torsoLean: 0.26, hipDrop: 8,  headTilt: 0.12, rShoulder: 1.35, rElbow: 0.90, lShoulder: -0.55, lElbow: 1.15, stride: 0.82, sit: 0 },
+      celebrate:     { torsoLean:-0.06, hipDrop: 0,  headTilt:-0.10, rShoulder: 2.65, rElbow: 0.35, lShoulder: 2.55,  lElbow: 0.35, stride: 0.50, sit: 0 },
+      walk:          { torsoLean: 0.09, hipDrop: 2,  headTilt: 0.02, rShoulder: 0.20, rElbow: 0.45, lShoulder: -0.20, lElbow: 0.45, stride: 0.50, sit: 0 },
+      sit_desk:      { torsoLean: 0.08, hipDrop: 36, headTilt: 0.03, rShoulder: 0.85, rElbow: 0.85, lShoulder: 0.65,  lElbow: 0.95, stride: 0.20, sit: 1 }
+    };
+
     const makeId = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
     const state = {
       bwMode: 'white-on-black',
       aspectRatio: '9:16',
       speakerCount: 2,
-      motionLevel: 'energetic',
+      motionLevel: 'dramatic',
       showCaptions: true,
+      captionMode: 'progressive',
+      bgImageDataUrl: null,
+      bgImageName: '',
+      bgFilterMode: 'bw-contrast',
+      bgOverlayOpacity: 0.45,
       isPlaying: false,
       activeSceneIndex: 0,
       activeMouthOpen: 0,
@@ -347,10 +451,18 @@
       masterAudioDataUrl: null,
       masterAudioName: '',
       masterDuration: 0,
+      scriptDirty: false,
       scenes: [
-        { id: makeId(), speaker: 1, text: 'أهلاً بك! ارفع صوتك واكتب الكلام ديالك.', pose: 'explain', expression: 'happy', shot: 'medium', startSec: 0, endSec: 3 },
-        { id: makeId(), speaker: 2, text: 'الستيكمان دابا كيتحرك بيديه وراسو مع الكلام ديالك!', pose: 'point_up', expression: 'surprised', shot: 'closeup', startSec: 3, endSec: 6.5 }
+        { id: makeId(), speaker: 1, text: 'علاش ما قلتيش ليا الحقيقة من الأول؟', pose: 'dramatic_plea', expression: 'sad', shot: 'medium', startSec: 0, endSec: 3.2 },
+        { id: makeId(), speaker: 2, text: 'كنت خايف نخسرك إلى عرفتي كلشي!', pose: 'head_hold', expression: 'sad', shot: 'closeup', startSec: 3.2, endSec: 6.4 },
+        { id: makeId(), speaker: 1, text: 'ولكن السكوت ديالك جرحني كثر من أي كلمة...', pose: 'point_accuse', expression: 'angry', shot: 'wide', startSec: 6.4, endSec: 9.8 }
       ]
+    };
+
+    const camState = { scale: 1, x: 0, y: 0, initialized: false };
+    const charRigs = {
+      1: { ...POSE_RIGS.dramatic_plea },
+      2: { ...POSE_RIGS.head_hold }
     };
 
     const els = {
@@ -361,18 +473,29 @@
       recordMasterBtn: document.getElementById('recordMasterBtn'),
       clearMasterAudioBtn: document.getElementById('clearMasterAudioBtn'),
       audioPlayerPreview: document.getElementById('audioPlayerPreview'),
+
+      bgBox: document.getElementById('bgBox'),
+      bgStatusText: document.getElementById('bgStatusText'),
+      bgImageInput: document.getElementById('bgImageInput'),
+      clearBgBtn: document.getElementById('clearBgBtn'),
+      bgFilterMode: document.getElementById('bgFilterMode'),
+      bgOverlayRange: document.getElementById('bgOverlayRange'),
+      bgOverlayVal: document.getElementById('bgOverlayVal'),
+
       scriptInput: document.getElementById('scriptInput'),
       speakerCount: document.getElementById('speakerCount'),
       bwMode: document.getElementById('bwMode'),
       aspectRatio: document.getElementById('aspectRatio'),
       motionLevel: document.getElementById('motionLevel'),
       showCaptions: document.getElementById('showCaptions'),
+      captionMode: document.getElementById('captionMode'),
       buildVideoBtn: document.getElementById('buildVideoBtn'),
       refitTimingsBtn: document.getElementById('refitTimingsBtn'),
       editCommandInput: document.getElementById('editCommandInput'),
       applyEditBtn: document.getElementById('applyEditBtn'),
       addSceneBtn: document.getElementById('addSceneBtn'),
       scenesList: document.getElementById('scenesList'),
+
       canvas: document.getElementById('previewCanvas'),
       playBtn: document.getElementById('playBtn'),
       stopBtn: document.getElementById('stopBtn'),
@@ -382,7 +505,14 @@
       currentTimeText: document.getElementById('currentTimeText'),
       totalTimeText: document.getElementById('totalTimeText'),
       saveProjectBtn: document.getElementById('saveProjectBtn'),
-      loadProjectInput: document.getElementById('loadProjectInput')
+      loadProjectInput: document.getElementById('loadProjectInput'),
+
+      exportReadyBox: document.getElementById('exportReadyBox'),
+      exportedDurLabel: document.getElementById('exportedDurLabel'),
+      exportedFormatLabel: document.getElementById('exportedFormatLabel'),
+      exportedVideoEl: document.getElementById('exportedVideoEl'),
+      downloadExportedLink: document.getElementById('downloadExportedLink'),
+      shareExportedBtn: document.getElementById('shareExportedBtn')
     };
 
     const ctx = els.canvas.getContext('2d');
@@ -390,10 +520,15 @@
     let masterAudioBuffer = null;
     let currentSource = null;
     let rafId = null;
-    let stopRequested = false;
+    let previewTransitionRaf = null;
+    let playbackToken = 0;
     let micRecorder = null;
+    let bgImageObj = null;
+    let lastFrameMs = performance.now();
+    let lastExportedFile = null;
+    let lastExportedUrl = null;
 
-    const DB_NAME = 'stickman_bw_studio_db';
+    const DB_NAME = 'stickman_drama_studio_db';
     const STORE_NAME = 'project_store';
 
     function openDb() {
@@ -413,6 +548,11 @@
         speakerCount: state.speakerCount,
         motionLevel: state.motionLevel,
         showCaptions: state.showCaptions,
+        captionMode: state.captionMode,
+        bgImageDataUrl: state.bgImageDataUrl,
+        bgImageName: state.bgImageName,
+        bgFilterMode: state.bgFilterMode,
+        bgOverlayOpacity: state.bgOverlayOpacity,
         scriptText: els.scriptInput.value,
         scenes: state.scenes,
         masterAudioDataUrl: state.masterAudioDataUrl,
@@ -425,7 +565,7 @@
         tx.objectStore(STORE_NAME).put(payload, 'current');
       } catch {
         try {
-          localStorage.setItem('stickman_bw_meta', JSON.stringify({ ...payload, masterAudioDataUrl: null }));
+          localStorage.setItem('stickman_drama_meta', JSON.stringify({ ...payload, masterAudioDataUrl: null, bgImageDataUrl: null }));
         } catch {}
       }
     }
@@ -446,24 +586,49 @@
     async function applyLoadedProject(saved, isAuto = false) {
       state.bwMode = saved.bwMode || 'white-on-black';
       state.aspectRatio = saved.aspectRatio || '9:16';
-      state.speakerCount = Number(saved.speakerCount) || 2;
-      state.motionLevel = saved.motionLevel || 'energetic';
+      state.speakerCount = Number(saved.speakerCount) === 1 ? 1 : 2;
+      state.motionLevel = ['dramatic', 'normal', 'calm'].includes(saved.motionLevel) ? saved.motionLevel : 'dramatic';
       state.showCaptions = saved.showCaptions !== false;
+      state.captionMode = saved.captionMode === 'instant' ? 'instant' : 'progressive';
+      state.bgFilterMode = saved.bgFilterMode || 'bw-contrast';
+      state.bgOverlayOpacity = typeof saved.bgOverlayOpacity === 'number' ? clamp(saved.bgOverlayOpacity, 0, 0.85) : 0.45;
+
       if (typeof saved.scriptText === 'string') els.scriptInput.value = saved.scriptText;
-      if (Array.isArray(saved.scenes) && saved.scenes.length) state.scenes = saved.scenes;
+      if (Array.isArray(saved.scenes) && saved.scenes.length) {
+        state.scenes = saved.scenes.map((sc) => ({
+          id: sc.id || makeId(),
+          speaker: state.speakerCount === 2 && Number(sc.speaker) === 2 ? 2 : 1,
+          text: String(sc.text || ''),
+          pose: POSE_RIGS[sc.pose] ? sc.pose : 'explain',
+          expression: EXPRESSIONS[sc.expression] ? sc.expression : 'neutral',
+          shot: SHOTS[sc.shot] ? sc.shot : 'medium',
+          startSec: Math.max(0, Number(sc.startSec) || 0),
+          endSec: Math.max(0.4, Number(sc.endSec) || 2.5)
+        }));
+      }
 
       els.bwMode.value = state.bwMode;
       els.aspectRatio.value = state.aspectRatio;
       els.speakerCount.value = String(state.speakerCount);
       els.motionLevel.value = state.motionLevel;
       els.showCaptions.checked = state.showCaptions;
+      els.captionMode.value = state.captionMode;
+      els.bgFilterMode.value = state.bgFilterMode;
+      els.bgOverlayRange.value = String(Math.round(state.bgOverlayOpacity * 100));
+      els.bgOverlayVal.textContent = `${Math.round(state.bgOverlayOpacity * 100)}%`;
 
+      if (saved.bgImageDataUrl) {
+        await loadBackgroundImage(saved.bgImageDataUrl, saved.bgImageName || 'صورة خلفية', false);
+      }
       if (saved.masterAudioDataUrl) {
         await loadMasterAudioFromDataUrl(saved.masterAudioDataUrl, saved.masterAudioName || 'صوت محفوظ', false);
       }
+
+      state.scriptDirty = false;
       updateCanvasSize();
       renderScenesList();
-      if (!isAuto) setStatus('تم فتح المشروع مع الصوت والمشاهد بنجاح.');
+      triggerSmoothPosePreview();
+      if (!isAuto) setStatus('تم فتح المشروع مع الصوت والخلفية والمشاهد بنجاح.');
     }
 
     function setStatus(msg, isError = false) {
@@ -487,6 +652,132 @@
       return Promise.resolve();
     }
 
+    // تفضيل MP4 أولاً لكي يُحفظ الفيديو مباشرة مع الصور والفيديوهات في الهاتف ويُشغّل كستوري
+    function pickVideoMimeType() {
+      const candidates = [
+        'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+        'video/mp4;codecs=avc1,mp4a',
+        'video/mp4',
+        'video/webm;codecs=vp8,opus',
+        'video/webm;codecs=vp9,opus',
+        'video/webm'
+      ];
+      for (const m of candidates) {
+        if (window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m;
+      }
+      return '';
+    }
+
+    // مصلح مدة WebM لضمان عدم ظهور الفيديو بـ 0 ثانية في أي مشغل أو معرض
+    async function fixWebmDuration(blob, durationMs) {
+      try {
+        const buf = await blob.arrayBuffer();
+        const bytes = new Uint8Array(buf);
+        const limit = Math.min(bytes.length - 16, 8192);
+        let infoPos = -1;
+        let hasSeekHead = false;
+        for (let i = 0; i < limit; i++) {
+          if (bytes[i] === 0x11 && bytes[i+1] === 0x4D && bytes[i+2] === 0x9B && bytes[i+3] === 0x74) {
+            hasSeekHead = true;
+          }
+          if (bytes[i] === 0x15 && bytes[i+1] === 0x49 && bytes[i+2] === 0xA9 && bytes[i+3] === 0x66) {
+            infoPos = i;
+            break;
+          }
+        }
+        if (infoPos === -1) return blob;
+
+        const sizePos = infoPos + 4;
+        const first = bytes[sizePos];
+        if (!first) return blob;
+        let width = 1, mask = 0x80;
+        while (width <= 8 && (first & mask) === 0) { width++; mask >>= 1; }
+        if (width > 8 || sizePos + width >= bytes.length) return blob;
+
+        let infoSize = first & (mask - 1);
+        for (let k = 1; k < width; k++) infoSize = infoSize * 256 + bytes[sizePos + k];
+        if (infoSize <= 0 || infoSize > 4096) return blob;
+
+        const infoBodyStart = sizePos + width;
+        const infoBodyEnd = Math.min(bytes.length, infoBodyStart + infoSize);
+
+        let timecodeScale = 1000000;
+        for (let p = infoBodyStart; p < infoBodyEnd - 6; p++) {
+          if (bytes[p] === 0x2A && bytes[p+1] === 0xD7 && bytes[p+2] === 0xB1) {
+            const sByte = bytes[p + 3];
+            const len = sByte & 0x7F;
+            if ((sByte & 0x80) && len >= 1 && len <= 4 && p + 4 + len <= infoBodyEnd) {
+              let val = 0;
+              for (let k = 0; k < len; k++) val = val * 256 + bytes[p + 4 + k];
+              if (val > 0) timecodeScale = val;
+            }
+            break;
+          }
+        }
+        const scaledDuration = (durationMs * 1000000) / timecodeScale;
+
+        for (let p = infoBodyStart; p < infoBodyEnd - 6; p++) {
+          if (bytes[p] === 0x44 && bytes[p+1] === 0x89) {
+            const dSize = bytes[p + 2];
+            if (dSize === 0x84 && p + 7 <= infoBodyEnd) {
+              new DataView(bytes.buffer, p + 3, 4).setFloat32(0, scaledDuration, false);
+              return new Blob([bytes], { type: blob.type });
+            }
+            if (dSize === 0x88 && p + 11 <= infoBodyEnd) {
+              new DataView(bytes.buffer, p + 3, 8).setFloat64(0, scaledDuration, false);
+              return new Blob([bytes], { type: blob.type });
+            }
+          }
+        }
+
+        if (hasSeekHead) return blob;
+        const newInfoSize = infoSize + 11;
+        const maxForWidth = Math.pow(2, 7 * width) - 2;
+        if (newInfoSize > maxForWidth) return blob;
+
+        const out = new Uint8Array(bytes.length + 11);
+        out.set(bytes.subarray(0, infoBodyEnd), 0);
+        let tmp = newInfoSize;
+        for (let k = width - 1; k >= 1; k--) {
+          out[sizePos + k] = tmp & 0xFF;
+          tmp = Math.floor(tmp / 256);
+        }
+        out[sizePos] = (first & ~(mask - 1)) | (tmp & (mask - 1));
+        out[infoBodyEnd] = 0x44;
+        out[infoBodyEnd + 1] = 0x89;
+        out[infoBodyEnd + 2] = 0x88;
+        new DataView(out.buffer, infoBodyEnd + 3, 8).setFloat64(0, scaledDuration, false);
+        out.set(bytes.subarray(infoBodyEnd), infoBodyEnd + 11);
+        return new Blob([out], { type: blob.type });
+      } catch {
+        return blob;
+      }
+    }
+
+    function loadBackgroundImage(dataUrl, fileName, saveAfter = true) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          bgImageObj = img;
+          state.bgImageDataUrl = dataUrl;
+          state.bgImageName = fileName || 'صورة خلفية';
+          els.bgBox.classList.add('ready-box');
+          els.bgStatusText.textContent = `✓ الخلفية مضافة: ${state.bgImageName}`;
+          els.bgStatusText.classList.add('ready');
+          els.clearBgBtn.hidden = false;
+          renderFrame(0.016);
+          if (saveAfter) persistProject();
+          setStatus('تمت إضافة صورة الخلفية بنجاح.');
+          resolve(true);
+        };
+        img.onerror = () => {
+          setStatus('تعذر تحميل الصورة. جرّب JPG أو PNG أو WebP.', true);
+          resolve(false);
+        };
+        img.src = dataUrl;
+      });
+    }
+
     async function loadMasterAudioFromDataUrl(dataUrl, fileName, refit = true) {
       try {
         await ensureAudioContext();
@@ -499,7 +790,7 @@
         state.masterAudioName = fileName || 'صوت الفيديو';
         state.masterDuration = decoded.duration;
 
-        els.masterAudioBox.classList.add('has-audio');
+        els.masterAudioBox.classList.add('ready-box');
         els.audioStatusText.textContent = `✓ الصوت جاهز وملتصق بالفيديو: ${state.masterAudioName}`;
         els.audioStatusText.classList.add('ready');
         els.audioDurationBadge.textContent = formatSec(decoded.duration);
@@ -509,33 +800,36 @@
         els.audioPlayerPreview.src = dataUrl;
         els.audioPlayerPreview.classList.add('show');
 
-        if (refit) fitScenesToAudioDuration();
+        if (refit) {
+          if (state.scriptDirty && els.scriptInput.value.trim()) {
+            buildScenesFromScript();
+          } else {
+            fitScenesToAudioDuration();
+          }
+        }
         renderScenesList();
         persistProject();
-        setStatus(`تم ربط الصوت (${formatSec(decoded.duration)}) — مدة الفيديو الآن مطابقة للصوت تماماً.`);
+        setStatus(`تم ربط الصوت (${formatSec(decoded.duration)}) — مدة الفيديو الآن مقادة على قد الصوت تماماً.`);
       } catch {
-        setStatus('تعذر قراءة ملف الصوت؛ جرّب صيغة MP3 أو WAV أو WebM.', true);
+        setStatus('تعذر قراءة ملف الصوت؛ جرّب MP3 أو WAV أو M4A أو WebM.', true);
       }
     }
 
     function fitScenesToAudioDuration() {
-      const totalDur = state.masterDuration > 0
-        ? state.masterDuration
-        : state.scenes.reduce((acc, sc) => acc + Math.max(2, (sc.endSec - sc.startSec) || 2.8), 0);
-
       if (!state.scenes.length) return;
+      const totalDur = state.masterDuration > 0.2
+        ? state.masterDuration
+        : Math.max(3, state.scenes.reduce((acc, sc) => acc + Math.max(2.2, (sc.endSec - sc.startSec) || 2.8), 0));
 
       if (masterAudioBuffer) {
         const regions = detectSpeechRegions(masterAudioBuffer);
         if (regions.length === state.scenes.length) {
           let cursor = 0;
           state.scenes.forEach((sc, i) => {
-            const nextMid = i < regions.length - 1
-              ? (regions[i].end + regions[i + 1].start) / 2
-              : totalDur;
+            const nextMid = i < regions.length - 1 ? (regions[i].end + regions[i + 1].start) / 2 : totalDur;
             sc.startSec = Number(cursor.toFixed(2));
-            sc.endSec = Number(nextMid.toFixed(2));
-            cursor = nextMid;
+            sc.endSec = Number(Math.max(sc.startSec + 0.35, nextMid).toFixed(2));
+            cursor = sc.endSec;
           });
           els.totalTimeText.textContent = formatSec(totalDur);
           return;
@@ -548,10 +842,10 @@
       state.scenes.forEach((sc, i) => {
         const slice = i === state.scenes.length - 1 ? totalDur - cursor : (weights[i] / sumW) * totalDur;
         sc.startSec = Number(cursor.toFixed(2));
-        cursor += slice;
-        sc.endSec = Number((i === state.scenes.length - 1 ? totalDur : cursor).toFixed(2));
+        cursor += Math.max(0.4, slice);
+        sc.endSec = Number((i === state.scenes.length - 1 ? Math.max(cursor, totalDur) : cursor).toFixed(2));
       });
-      els.totalTimeText.textContent = formatSec(totalDur);
+      els.totalTimeText.textContent = formatSec(state.scenes[state.scenes.length - 1].endSec);
     }
 
     function detectSpeechRegions(buffer) {
@@ -568,7 +862,7 @@
           rmsList.push(rms);
           if (rms > maxRms) maxRms = rms;
         }
-        const threshold = Math.min(0.05, Math.max(0.012, maxRms * 0.08));
+        const threshold = clamp(maxRms * 0.08, 0.012, 0.05);
         const raw = [];
         let inSpeech = false, start = 0;
         rmsList.forEach((r, idx) => {
@@ -595,12 +889,12 @@
     function buildScenesFromScript() {
       const raw = els.scriptInput.value.trim();
       if (!raw) {
-        setStatus('اكتب الكلام في الخانة رقم (2) أولاً.', true);
-        return;
+        setStatus('اكتب الكلام في الخانة رقم (3) أولاً.', true);
+        return false;
       }
       const lines = raw.split(/\n+/).map((l) => l.trim()).filter(Boolean);
-      const fallbackPose = ['explain', 'think', 'point_up', 'shocked', 'celebrate'];
-      const fallbackExp = ['neutral', 'thinking', 'surprised', 'happy', 'angry'];
+      const fallbackPose = ['dramatic_plea', 'explain', 'think', 'point_accuse', 'head_hold'];
+      const fallbackExp = ['sad', 'neutral', 'thinking', 'angry', 'surprised'];
 
       state.scenes = lines.map((line, i) => {
         let speaker = state.speakerCount === 2 ? (i % 2 === 0 ? 1 : 2) : 1;
@@ -611,32 +905,47 @@
           text = m[2].trim();
         }
         const prev = state.scenes[i];
+        const keepPrevStyle = prev && prev.text.trim() === text;
+        const estDur = Math.max(2.2, Math.min(6, text.length * 0.085));
         return {
           id: prev?.id || makeId(),
           speaker,
           text,
-          pose: guessPose(text) || fallbackPose[i % fallbackPose.length],
-          expression: guessExpression(text) || fallbackExp[i % fallbackExp.length],
-          shot: i % 3 === 1 ? 'closeup' : i === lines.length - 1 ? 'wide' : 'medium',
+          pose: keepPrevStyle ? prev.pose : (guessPose(text) || fallbackPose[i % fallbackPose.length]),
+          expression: keepPrevStyle ? prev.expression : (guessExpression(text) || fallbackExp[i % fallbackExp.length]),
+          shot: keepPrevStyle ? prev.shot : (i % 3 === 1 ? 'closeup' : i === lines.length - 1 ? 'wide' : 'medium'),
           startSec: 0,
-          endSec: 3
+          endSec: Number(estDur.toFixed(2))
         };
+      });
+
+      // تعيين تسلسل افتراضي قبل fitScenesToAudioDuration
+      let cur = 0;
+      state.scenes.forEach((sc) => {
+        const d = sc.endSec;
+        sc.startSec = Number(cur.toFixed(2));
+        cur += d;
+        sc.endSec = Number(cur.toFixed(2));
       });
 
       fitScenesToAudioDuration();
       state.activeSceneIndex = 0;
+      state.scriptDirty = false;
       renderScenesList();
+      triggerSmoothPosePreview();
       persistProject();
       setStatus(
         state.masterAudioDataUrl
-          ? `تم تقسيم ${state.scenes.length} مشهد على مدة صوتك (${formatSec(state.masterDuration)}) والصوت بقي ملتصقاً بالفيديو.`
-          : `تم تجهيز ${state.scenes.length} مشهد. ارفع صوتك أو سجّله الآن باش يتقاد الفيديو قد الصوت.`
+          ? `تم ضبط ${state.scenes.length} مشهد على مدة صوتك (${formatSec(state.masterDuration)}) بسلاسة.`
+          : `تم تجهيز ${state.scenes.length} مشهد من النص (${formatSec(state.scenes[state.scenes.length - 1].endSec)}).`
       );
+      return true;
     }
 
     function guessPose(text) {
-      if (/غضب|مستحيل|توقف|مزعج|معصب/.test(text)) return 'angry';
-      if (/مفاج|صدم|واو|نسيت|لا أصدق|يا إلهي/.test(text)) return 'shocked';
+      if (/غضب|مستحيل|توقف|مزعج|معصب|جرحني|حرام/.test(text)) return 'point_accuse';
+      if (/خايف|أرجوك|علاش|سامح|توسل/.test(text)) return 'dramatic_plea';
+      if (/مفاج|صدم|واو|نسيت|لا أصدق|يا إلهي|راسي/.test(text)) return 'head_hold';
       if (/فكر|لماذا|تساؤل|كيف|واش/.test(text)) return 'think';
       if (/أخيراً|نجح|ممتاز|رائع|فرح|واعر/.test(text)) return 'celebrate';
       if (/فكرة|انتبه|مهم|تذكر/.test(text)) return 'point_up';
@@ -644,22 +953,25 @@
     }
 
     function guessExpression(text) {
-      if (/غضب|توقف|مستحيل|معصب/.test(text)) return 'angry';
+      if (/غضب|توقف|مستحيل|معصب|جرحني/.test(text)) return 'angry';
       if (/مفاج|صدم|نسيت|يا إلهي/.test(text)) return 'surprised';
       if (/سعيد|رائع|ممتاز|واعر|فرح|أهلاً/.test(text)) return 'happy';
-      if (/حزن|أسف|ضاع/.test(text)) return 'sad';
-      if (/فكر|هل|لماذا|واش/.test(text)) return 'thinking';
+      if (/حزن|أسف|ضاع|خايف|بكاء|دموع/.test(text)) return 'sad';
+      if (/فكر|هل|لماذا|واش|علاش/.test(text)) return 'thinking';
       return null;
     }
 
     function applyEditCommand() {
+      if (state.scriptDirty && els.scriptInput.value.trim()) {
+        buildScenesFromScript();
+      }
       const cmd = els.editCommandInput.value.trim();
       if (!cmd) { setStatus('اكتب أمر التعديل أولاً.', true); return; }
       let changed = false;
 
-      if (/أسود على أبيض|خلفية بيضاء/.test(cmd)) {
+      if (/أسود على أبيض|خلفية فاتحة|خلفية بيضاء/.test(cmd)) {
         state.bwMode = 'black-on-white'; els.bwMode.value = state.bwMode; changed = true;
-      } else if (/أبيض على أسود|خلفية سوداء|اقلب/.test(cmd)) {
+      } else if (/أبيض على أسود|خلفية داكنة|خلفية سوداء|اقلب/.test(cmd)) {
         state.bwMode = state.bwMode === 'white-on-black' ? 'black-on-white' : 'white-on-black';
         els.bwMode.value = state.bwMode; changed = true;
       }
@@ -668,8 +980,27 @@
       const targetIdx = numMatch ? Number(numMatch[1]) - 1 : -1;
       const targets = targetIdx >= 0 && state.scenes[targetIdx] ? [state.scenes[targetIdx]] : state.scenes;
 
-      const expMap = [[/غاضب|غضب|معصب/, 'angry'], [/سعيد|فرح|مبتسم/, 'happy'], [/مندهش|مصدوم|صدمة/, 'surprised'], [/حزين|حزن/, 'sad'], [/مفكر|تفكير/, 'thinking'], [/عادي|طبيعي/, 'neutral']];
-      const poseMap = [[/غضب|متوتر|معصب/, 'angry'], [/يشرح|إشارة/, 'explain'], [/يفكر|تفكير/, 'think'], [/يمشي|مشي/, 'walk'], [/يجلس|جالس|طاولة/, 'sit_desk'], [/يحتفل|فرح/, 'celebrate'], [/مصدوم|صدمة/, 'shocked'], [/فكرة|أعلى/, 'point_up']];
+      const expMap = [
+        [/غاضب|غضب|معصب/, 'angry'],
+        [/حزين|حزن|متألم|باكي/, 'sad'],
+        [/سعيد|فرح|مبتسم/, 'happy'],
+        [/مندهش|مصدوم|صدمة/, 'surprised'],
+        [/مفكر|تفكير|حائر/, 'thinking'],
+        [/عادي|طبيعي/, 'neutral']
+      ];
+      const poseMap = [
+        [/توسل|نداء|درام/, 'dramatic_plea'],
+        [/اتهام|يتهم/, 'point_accuse'],
+        [/راسو|رأسه|ألم/, 'head_hold'],
+        [/غضب|متوتر|معصب/, 'angry'],
+        [/يشرح|إشارة/, 'explain'],
+        [/يفكر|تفكير/, 'think'],
+        [/يمشي|مشي/, 'walk'],
+        [/يجلس|جالس|طاولة/, 'sit_desk'],
+        [/يحتفل|فرح/, 'celebrate'],
+        [/مصدوم|صدمة/, 'shocked'],
+        [/فكرة|أعلى/, 'point_up']
+      ];
 
       for (const sc of targets) {
         for (const [rx, val] of expMap) if (rx.test(cmd)) { sc.expression = val; changed = true; }
@@ -680,101 +1011,161 @@
       }
 
       renderScenesList();
+      triggerSmoothPosePreview();
       persistProject();
-      setStatus(changed ? 'تم تعديل الفيديو مع بقاء صوتك ملتصقاً به!' : 'جرّب مثلاً: "مشهد 2 غاضب" أو "اقلب الألوان" أو "لقطة قريبة".', !changed);
+      setStatus(changed ? 'تم تعديل الفيديو بسلاسة مع بقاء الصوت والخلفية ملتصقين!' : 'جرّب: "مشهد 2 توسل درامي" أو "مشهد 1 غاضب" أو "اقلب الألوان".', !changed);
     }
 
     function updateCanvasSize() {
-      const map = { '9:16': [540, 960], '16:9': [960, 540], '1:1': [720, 720] };
-      const [w, h] = map[state.aspectRatio] || [540, 960];
+      const map = { '9:16': [720, 1280], '16:9': [1280, 720], '1:1': [720, 720] };
+      const [w, h] = map[state.aspectRatio] || [720, 1280];
       els.canvas.width = w;
       els.canvas.height = h;
-      renderFrame();
+      camState.initialized = false;
+      renderFrame(0.016);
     }
 
     function getMotionMultiplier() {
-      if (state.motionLevel === 'calm') return 0.55;
-      if (state.motionLevel === 'normal') return 1.0;
-      return 1.45;
+      if (state.motionLevel === 'calm') return 0.45;
+      if (state.motionLevel === 'normal') return 0.85;
+      return 1.25;
     }
 
-    function renderFrame() {
+    function lerpRig(current, targetPoseName, dt) {
+      const target = POSE_RIGS[targetPoseName] || POSE_RIGS.idle;
+      const t = clamp(1 - Math.exp(-dt * 7.5), 0.05, 1);
+      for (const k of Object.keys(target)) {
+        current[k] = lerp(current[k] ?? target[k], target[k], t);
+      }
+    }
+
+    function drawBackgroundLayer(w, h, bg) {
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      if (bgImageObj && bgImageObj.complete && bgImageObj.naturalWidth > 0) {
+        const iw = bgImageObj.naturalWidth;
+        const ih = bgImageObj.naturalHeight;
+        const kenBurns = state.isPlaying ? (1 + Math.sin(state.playbackTime * 0.18) * 0.025 + 0.025) : 1;
+        const scale = Math.max(w / iw, h / ih) * kenBurns;
+        const dw = iw * scale;
+        const dh = ih * scale;
+        const dx = (w - dw) / 2;
+        const dy = (h - dh) / 2;
+
+        ctx.save();
+        if ('filter' in ctx) {
+          if (state.bgFilterMode === 'bw-contrast') ctx.filter = 'grayscale(100%) contrast(135%) brightness(92%)';
+          else if (state.bgFilterMode === 'bw-soft') ctx.filter = 'grayscale(100%) brightness(90%)';
+          else ctx.filter = 'none';
+        }
+        ctx.drawImage(bgImageObj, dx, dy, dw, dh);
+        ctx.restore();
+
+        if (state.bgOverlayOpacity > 0) {
+          ctx.fillStyle = state.bwMode === 'white-on-black'
+            ? `rgba(0, 0, 0, ${state.bgOverlayOpacity})`
+            : `rgba(255, 255, 255, ${state.bgOverlayOpacity})`;
+          ctx.fillRect(0, 0, w, h);
+        }
+      }
+
+      const vig = ctx.createRadialGradient(w * 0.5, h * 0.42, w * 0.2, w * 0.5, h * 0.5, Math.max(w, h) * 0.82);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, state.bwMode === 'white-on-black' ? 'rgba(0,0,0,0.45)' : 'rgba(0,0,0,0.12)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    function renderFrame(dt = 0.016) {
       const w = els.canvas.width;
       const h = els.canvas.height;
       const bg = state.bwMode === 'white-on-black' ? '#000000' : '#ffffff';
       const fg = state.bwMode === 'white-on-black' ? '#ffffff' : '#000000';
 
       ctx.save();
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, w, h);
+      drawBackgroundLayer(w, h, bg);
 
       const activeScene = state.scenes[state.activeSceneIndex >= 0 ? state.activeSceneIndex : 0] || null;
       const shot = activeScene ? activeScene.shot : 'medium';
       const activeSpeaker = state.activeSceneIndex >= 0 && activeScene ? activeScene.speaker : 0;
 
-      let scale = 1, camX = 0, camY = 0;
+      const groundY = state.showCaptions ? h * 0.69 : h * 0.78;
+      const stageClipBottom = state.showCaptions ? h * 0.725 : h;
+
+      let targetScale = 1, targetCamX = 0, targetCamY = 0;
       if (shot === 'closeup' && activeScene) {
-        scale = 1.65;
-        const targetX = state.speakerCount === 2 ? (activeScene.speaker === 1 ? w * 0.31 : w * 0.69) : w * 0.5;
-        const targetY = h * 0.36;
-        camX = w * 0.5 - targetX * scale;
-        camY = h * 0.44 - targetY * scale;
+        targetScale = 1.52;
+        const focusX = state.speakerCount === 2 ? (activeScene.speaker === 1 ? w * 0.31 : w * 0.69) : w * 0.5;
+        const focusY = groundY - 210 * (Math.min(w, h) / 580);
+        targetCamX = w * 0.5 - focusX * targetScale;
+        targetCamY = h * 0.34 - focusY * targetScale;
       } else if (shot === 'wide') {
-        scale = 0.88;
-        camX = w * (1 - scale) * 0.5;
-        camY = h * (1 - scale) * 0.45;
+        targetScale = 0.88;
+        targetCamX = w * (1 - targetScale) * 0.5;
+        targetCamY = h * (1 - targetScale) * 0.38;
+      }
+
+      if (!camState.initialized) {
+        camState.scale = targetScale; camState.x = targetCamX; camState.y = targetCamY;
+        camState.initialized = true;
+      } else {
+        const camT = clamp(1 - Math.exp(-dt * 5.2), 0.04, 1);
+        camState.scale = lerp(camState.scale, targetScale, camT);
+        camState.x = lerp(camState.x, targetCamX, camT);
+        camState.y = lerp(camState.y, targetCamY, camT);
       }
 
       ctx.save();
-      ctx.translate(camX, camY);
-      ctx.scale(scale, scale);
-
-      const groundY = h * 0.78;
-      ctx.strokeStyle = fg;
-      ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.moveTo(w * 0.08, groundY);
-      ctx.lineTo(w * 0.92, groundY);
-      ctx.stroke();
+      ctx.rect(0, 0, w, stageClipBottom);
+      ctx.clip();
+
+      ctx.translate(camState.x, camState.y);
+      ctx.scale(camState.scale, camState.scale);
 
       const mMult = getMotionMultiplier();
 
       if (state.speakerCount === 1) {
         const s = activeScene && activeScene.speaker === 1 ? activeScene : { pose: 'idle', expression: 'neutral' };
+        lerpRig(charRigs[1], s.pose, dt);
         const mouth = activeSpeaker === 1 ? state.activeMouthOpen : 0;
-        drawStickman({
-          x: w * 0.5, groundY, scale: Math.min(w, h) / 540,
-          pose: s.pose, expression: s.expression, mouthOpen: mouth,
+        drawDramaticStickman({
+          x: w * 0.5, groundY, scale: Math.min(w, h) / 560,
+          rig: charRigs[1], poseName: s.pose, expression: s.expression, mouthOpen: mouth,
           speechEnergy: state.speechEnergy1 * mMult,
-          facing: 1, isSecondChar: false, isSpeaking: activeSpeaker === 1 && state.speechEnergy1 > 0.06,
+          facing: 1, isSecondChar: false,
           fg, bg, time: state.playbackTime
         });
       } else {
         const s1 = activeSpeaker === 1 && activeScene ? activeScene : findNearestSceneForSpeaker(1, state.activeSceneIndex);
         const s2 = activeSpeaker === 2 && activeScene ? activeScene : findNearestSceneForSpeaker(2, state.activeSceneIndex);
+        lerpRig(charRigs[1], s1.pose, dt);
+        lerpRig(charRigs[2], s2.pose, dt);
+
         const mouth1 = activeSpeaker === 1 ? state.activeMouthOpen : 0;
         const mouth2 = activeSpeaker === 2 ? state.activeMouthOpen : 0;
 
-        drawStickman({
-          x: w * 0.31, groundY, scale: Math.min(w, h) / 580,
-          pose: s1.pose, expression: s1.expression, mouthOpen: mouth1,
+        drawDramaticStickman({
+          x: w * 0.31, groundY, scale: Math.min(w, h) / 600,
+          rig: charRigs[1], poseName: s1.pose, expression: s1.expression, mouthOpen: mouth1,
           speechEnergy: state.speechEnergy1 * mMult,
-          facing: 1, isSecondChar: false, isSpeaking: activeSpeaker === 1 && state.speechEnergy1 > 0.06,
+          facing: 1, isSecondChar: false,
           fg, bg, time: state.playbackTime
         });
-        drawStickman({
-          x: w * 0.69, groundY, scale: Math.min(w, h) / 580,
-          pose: s2.pose, expression: s2.expression, mouthOpen: mouth2,
+        drawDramaticStickman({
+          x: w * 0.69, groundY, scale: Math.min(w, h) / 600,
+          rig: charRigs[2], poseName: s2.pose, expression: s2.expression, mouthOpen: mouth2,
           speechEnergy: state.speechEnergy2 * mMult,
-          facing: -1, isSecondChar: true, isSpeaking: activeSpeaker === 2 && state.speechEnergy2 > 0.06,
-          fg, bg, time: state.playbackTime + 1.2
+          facing: -1, isSecondChar: true,
+          fg, bg, time: state.playbackTime + 1.7
         });
       }
 
       ctx.restore();
 
       if (state.showCaptions && activeScene && activeScene.text.trim()) {
-        drawCaption(activeScene.text, activeScene.speaker, w, h, fg, bg);
+        drawOrganizedCaptions(activeScene, w, h, groundY, fg, bg);
       }
       ctx.restore();
     }
@@ -787,8 +1178,8 @@
       return state.scenes.find((sc) => sc.speaker === speaker) || { pose: 'idle', expression: 'neutral' };
     }
 
-    function drawStickman(opts) {
-      const { x, groundY, scale, pose, expression, mouthOpen, speechEnergy, facing, isSecondChar, fg, bg, time } = opts;
+    function drawDramaticStickman(opts) {
+      const { x, groundY, scale, rig, poseName, expression, mouthOpen, speechEnergy, facing, isSecondChar, fg, bg, time } = opts;
       ctx.save();
       ctx.translate(x, groundY);
       ctx.scale(scale, scale);
@@ -797,158 +1188,83 @@
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
 
-      // طاقة الحركة الإجمالية: تمزج بين تدفق الكلام والنبض الصوتي
-      const drive = speechEnergy * (0.7 + mouthOpen * 0.65);
-      const talkSin = Math.sin(time * 7.5);
-      const talkCos = Math.cos(time * 5.2);
-      const fastPulse = Math.sin(time * 13);
+      const slowWave = Math.sin(time * 2.4);
+      const midWave = Math.sin(time * 3.6);
+      const cosWave = Math.cos(time * 2.1);
+      const breath = Math.sin(time * 1.5) * 1.8;
 
-      // ارتداد مرن للجسم أثناء الكلام + تنفس هادئ في الصمت
-      const jumpBounce = pose === 'celebrate' ? Math.abs(Math.sin(time * 6.5)) * 18 * drive : 0;
-      const bob = (Math.abs(Math.sin(time * 7.2)) * 6.5 * drive) + Math.sin(time * 2.1) * 1.4 + jumpBounce;
-      const walkWave = pose === 'walk' ? Math.sin(time * 7) : 0;
+      const drive = speechEnergy * (0.65 + mouthOpen * 0.55);
+      const celebrateLift = poseName === 'celebrate' ? Math.max(0, Math.sin(time * 3.8)) * 12 * drive : 0;
+      const dramaRise = Math.abs(midWave) * 4.5 * drive + celebrateLift;
 
-      let baseHipY = pose === 'sit_desk' ? -75 : -110;
-      let baseShoulderY = pose === 'sit_desk' ? -165 : -205;
-      let baseHeadY = pose === 'sit_desk' ? -215 : -255;
+      const hipY = -110 + rig.hipDrop - dramaRise * 0.4 + breath * 0.4;
+      const torsoLen = 95;
+      const leanAngle = rig.torsoLean + cosWave * 0.08 * drive;
+      const hipX = cosWave * 3 * drive * facing;
 
-      const hipY = baseHipY - bob * 0.45;
-      const shoulderY = baseShoulderY - bob * 0.8;
-      const headY = baseHeadY - bob;
+      const shoulderX = hipX + Math.sin(leanAngle) * facing * torsoLen;
+      const shoulderY = hipY - Math.cos(leanAngle) * torsoLen + breath * 0.5;
 
-      let baseLean = 0;
-      if (pose === 'angry') baseLean = 14 * facing;
-      if (pose === 'shocked') baseLean = -12 * facing;
-      if (pose === 'sit_desk') baseLean = 6 * facing;
-
-      const talkLean = talkCos * 7 * drive * facing;
-      const shoulderX = baseLean * 0.7 + talkLean;
-      const headX = baseLean + talkLean * 1.25 + (talkSin * 3.5 * drive);
-      const headTilt = talkSin * 0.09 * drive;
+      const neckLen = 50;
+      const headAngle = leanAngle + rig.headTilt + slowWave * 0.09 * drive;
+      const headX = shoulderX + Math.sin(headAngle) * facing * neckLen;
+      const headY = shoulderY - Math.cos(headAngle) * neckLen;
 
       ctx.lineWidth = 9;
 
-      // طاولة وكرسي في وضعية الجلوس
-      if (pose === 'sit_desk') {
+      if (rig.sit > 0.35) {
         ctx.save();
+        ctx.globalAlpha = clamp((rig.sit - 0.35) / 0.65, 0, 1);
         ctx.lineWidth = 6;
         ctx.beginPath();
-        ctx.moveTo(facing * 15, -90); ctx.lineTo(facing * 95, -90);
-        ctx.moveTo(facing * 75, -90); ctx.lineTo(facing * 75, 0);
-        ctx.moveTo(-facing * 40, -72); ctx.lineTo(facing * 10, -72);
-        ctx.moveTo(-facing * 35, -72); ctx.lineTo(-facing * 35, 0);
-        ctx.moveTo(-facing * 40, -72); ctx.lineTo(-facing * 40, -145);
+        ctx.moveTo(facing * 15, -90); ctx.lineTo(facing * 98, -90);
+        ctx.moveTo(facing * 78, -90); ctx.lineTo(facing * 78, 0);
+        ctx.moveTo(-facing * 42, -72); ctx.lineTo(facing * 10, -72);
+        ctx.moveTo(-facing * 36, -72); ctx.lineTo(-facing * 36, 0);
+        ctx.moveTo(-facing * 42, -72); ctx.lineTo(-facing * 42, -145);
         ctx.stroke();
         ctx.restore();
       }
 
-      // الأرجل (تثني الركبتين برفق مع ارتداد الكلام)
-      const kneeBend = bob * 0.35;
-      const hipShift = talkLean * 0.25;
       ctx.beginPath();
-      if (pose === 'sit_desk') {
-        ctx.moveTo(hipShift, hipY); ctx.lineTo(facing * 42, hipY + 12); ctx.lineTo(facing * 42, 0);
-        ctx.moveTo(hipShift, hipY); ctx.lineTo(facing * 26, hipY + 16); ctx.lineTo(facing * 26, 0);
-      } else if (pose === 'walk') {
-        ctx.moveTo(hipShift, hipY); ctx.lineTo(walkWave * 38, -50); ctx.lineTo(walkWave * 52, 0);
-        ctx.moveTo(hipShift, hipY); ctx.lineTo(-walkWave * 38, -50); ctx.lineTo(-walkWave * 52, 0);
+      if (rig.sit > 0.5) {
+        ctx.moveTo(hipX, hipY); ctx.lineTo(facing * 42, hipY + 12); ctx.lineTo(facing * 42, 0);
+        ctx.moveTo(hipX, hipY); ctx.lineTo(facing * 26, hipY + 16); ctx.lineTo(facing * 26, 0);
+      } else if (poseName === 'walk') {
+        const wSwing = Math.sin(time * 4.2);
+        ctx.moveTo(hipX, hipY); ctx.lineTo(wSwing * 36, -50); ctx.lineTo(wSwing * 48, 0);
+        ctx.moveTo(hipX, hipY); ctx.lineTo(-wSwing * 36, -50); ctx.lineTo(-wSwing * 48, 0);
       } else {
-        const footLift = pose === 'celebrate' ? jumpBounce * 0.6 : 0;
-        ctx.moveTo(hipShift, hipY); ctx.lineTo(-27 + hipShift * 0.5, -55 - kneeBend - footLift); ctx.lineTo(-32, -footLift);
-        ctx.moveTo(hipShift, hipY); ctx.lineTo(27 + hipShift * 0.5, -55 - kneeBend - footLift); ctx.lineTo(32, -footLift);
+        const spread = 26 + rig.stride * 22;
+        const kneeDip = dramaRise * 0.35;
+        ctx.moveTo(hipX, hipY); ctx.lineTo(hipX * 0.5 - spread * 0.8, -55 - kneeDip); ctx.lineTo(-spread, -celebrateLift * 0.5);
+        ctx.moveTo(hipX, hipY); ctx.lineTo(hipX * 0.5 + spread * 0.8, -55 - kneeDip); ctx.lineTo(spread, -celebrateLift * 0.5);
       }
       ctx.stroke();
 
-      // الجذع
       ctx.beginPath();
-      ctx.moveTo(hipShift, hipY);
+      ctx.moveTo(hipX, hipY);
       ctx.lineTo(shoulderX, shoulderY);
       ctx.stroke();
 
-      // تحركات اليدين التعبيرية مع الكلام في جميع الوضعيات
-      const g1 = talkSin * 18 * drive;
-      const g2 = talkCos * 15 * drive;
-      const jitter = fastPulse * 7 * drive;
+      const upperLen = 52;
+      const foreLen = 48;
+      const walkArm = poseName === 'walk' ? Math.sin(time * 4.2) * 0.55 : 0;
 
-      ctx.beginPath();
-      if (pose === 'explain') {
-        // اليد الأمامية تشرح وتفتح وتغلق مع الكلام، والخلفية تساعدها
-        ctx.moveTo(shoulderX, shoulderY + 10);
-        ctx.lineTo(shoulderX + facing * (46 + g2 * 0.4), shoulderY + 24 - Math.abs(g1) * 0.5);
-        ctx.lineTo(shoulderX + facing * (84 + g1 * 0.5), shoulderY - 14 + g2);
-        ctx.moveTo(shoulderX, shoulderY + 10);
-        ctx.lineTo(shoulderX - facing * (34 + g1 * 0.2), shoulderY + 46 - g2 * 0.4);
-        ctx.lineTo(shoulderX - facing * (22 - g2 * 0.5), shoulderY + 78 - Math.abs(g1) * 0.6);
-      } else if (pose === 'think') {
-        // يد على الذقن تومئ بلطف، واليد الأخرى تشير أثناء التساؤل
-        ctx.moveTo(shoulderX, shoulderY + 10);
-        ctx.lineTo(shoulderX + facing * 36, shoulderY + 32 + g2 * 0.25);
-        ctx.lineTo(headX + facing * 12, headY + 34 + g1 * 0.2);
-        ctx.moveTo(shoulderX, shoulderY + 10);
-        ctx.lineTo(shoulderX - facing * (32 + g1 * 0.3), shoulderY + 50);
-        ctx.lineTo(shoulderX + facing * (12 + g2 * 0.6), shoulderY + 58 - Math.abs(g1) * 0.5);
-      } else if (pose === 'point_up') {
-        // اليد المرفوعة تنزل وتصعد للتأكيد مع كل جملة
-        ctx.moveTo(shoulderX, shoulderY + 10);
-        ctx.lineTo(shoulderX + facing * 38, shoulderY - 22 + g1 * 0.35);
-        ctx.lineTo(shoulderX + facing * (42 + g2 * 0.25), shoulderY - 82 + g1 * 0.85);
-        ctx.moveTo(shoulderX, shoulderY + 10);
-        ctx.lineTo(shoulderX - facing * 34, shoulderY + 48);
-        ctx.lineTo(shoulderX - facing * (24 - g2 * 0.4), shoulderY + 84 - Math.abs(g1) * 0.4);
-      } else if (pose === 'shocked') {
-        // ارتجاف وحركة سريعة لليدين بجانب الرأس
-        ctx.moveTo(shoulderX, shoulderY + 10);
-        ctx.lineTo(shoulderX - 42 - jitter * 0.5, shoulderY - 20 + g1 * 0.4);
-        ctx.lineTo(headX - 38 + jitter, headY - 18 + g2 * 0.5);
-        ctx.moveTo(shoulderX, shoulderY + 10);
-        ctx.lineTo(shoulderX + 42 + jitter * 0.5, shoulderY - 20 - g1 * 0.4);
-        ctx.lineTo(headX + 38 - jitter, headY - 18 - g2 * 0.5);
-      } else if (pose === 'angry') {
-        // دفع اليد للأمام وهز الذراعين بقوة
-        ctx.moveTo(shoulderX, shoulderY + 10);
-        ctx.lineTo(shoulderX + facing * (44 + g1 * 0.6), shoulderY + 20 - Math.abs(g2) * 0.4);
-        ctx.lineTo(shoulderX + facing * (72 + g1 * 0.9), shoulderY - 10 + jitter);
-        ctx.moveTo(shoulderX, shoulderY + 10);
-        ctx.lineTo(shoulderX - facing * 38, shoulderY + 34 + g2 * 0.4);
-        ctx.lineTo(shoulderX - facing * (44 + g1 * 0.4), shoulderY + 62 - Math.abs(g2) * 0.5);
-      } else if (pose === 'celebrate') {
-        // ضخ اليدين للأعلى والأسفل بفرح
-        ctx.moveTo(shoulderX, shoulderY + 10);
-        ctx.lineTo(shoulderX - 48, shoulderY - 35 + g1 * 0.5);
-        ctx.lineTo(shoulderX - 66 + g2 * 0.4, shoulderY - 82 + g1);
-        ctx.moveTo(shoulderX, shoulderY + 10);
-        ctx.lineTo(shoulderX + 48, shoulderY - 35 - g1 * 0.5);
-        ctx.lineTo(shoulderX + 66 - g2 * 0.4, shoulderY - 82 - g1);
-      } else if (pose === 'walk') {
-        ctx.moveTo(shoulderX, shoulderY + 10);
-        ctx.lineTo(shoulderX - walkWave * 36 + g1 * 0.4, shoulderY + 55 - Math.abs(g2) * 0.5);
-        ctx.moveTo(shoulderX, shoulderY + 10);
-        ctx.lineTo(shoulderX + walkWave * 36 - g1 * 0.4, shoulderY + 55);
-      } else if (pose === 'sit_desk') {
-        // يشير بيده فوق الطاولة أثناء الحديث
-        ctx.moveTo(shoulderX, shoulderY + 10);
-        ctx.lineTo(facing * 40, -108 - Math.abs(g1) * 0.6);
-        ctx.lineTo(facing * (72 + g2 * 0.4), -93 - Math.abs(g1) * 1.1);
-        ctx.moveTo(shoulderX, shoulderY + 10);
-        ctx.lineTo(facing * 26, -104);
-        ctx.lineTo(facing * 54, -90);
-      } else {
-        // idle: يتحول تلقائياً لحركة يد تعبيرية لطيفة أثناء الكلام ثم يرجع للراحة
-        ctx.moveTo(shoulderX, shoulderY + 10);
-        ctx.lineTo(shoulderX - facing * 30, shoulderY + 50);
-        ctx.lineTo(shoulderX - facing * (22 + g2 * 0.25), shoulderY + 88);
-        ctx.moveTo(shoulderX, shoulderY + 10);
-        ctx.lineTo(shoulderX + facing * (34 + drive * 16), shoulderY + 46 - drive * 22 + g1 * 0.3);
-        ctx.lineTo(shoulderX + facing * (26 + drive * 44 + g2 * 0.5), shoulderY + 84 - drive * 64 + g1 * 0.8);
-      }
-      ctx.stroke();
+      const rSh = rig.rShoulder + walkArm + (midWave * 0.28 + 0.14) * drive;
+      const rEl = rig.rElbow + slowWave * 0.22 * drive;
 
-      drawPoseProp(pose, headX, headY, facing, fg, bg, time, drive);
+      const lSh = rig.lShoulder - walkArm + (cosWave * 0.20) * drive;
+      const lEl = rig.lElbow - midWave * 0.16 * drive;
 
-      // الرأس والوجه مع إمالة تفاعلية أثناء الكلام
+      drawLimbArm(shoulderX, shoulderY + 8, rSh, rEl, upperLen, foreLen, facing);
+      drawLimbArm(shoulderX, shoulderY + 8, lSh, lEl, upperLen, foreLen, facing);
+
+      drawPoseProp(poseName, headX, headY, facing, fg, bg, time, drive);
+
       ctx.save();
       ctx.translate(headX, headY);
-      ctx.rotate(headTilt);
+      ctx.rotate(headAngle * 0.45);
 
       ctx.fillStyle = bg;
       ctx.strokeStyle = fg;
@@ -972,10 +1288,23 @@
         ctx.restore();
       }
 
-      drawFace(0, 0, expression, mouthOpen, facing, fg, bg);
+      drawFace(0, 0, expression, mouthOpen, facing, fg, bg, time);
       ctx.restore();
 
       ctx.restore();
+    }
+
+    function drawLimbArm(sx, sy, shAngle, elBend, uLen, fLen, facing) {
+      const ex = sx + Math.sin(shAngle) * facing * uLen;
+      const ey = sy + Math.cos(shAngle) * uLen;
+      const fAngle = shAngle + elBend;
+      const wx = ex + Math.sin(fAngle) * facing * fLen;
+      const wy = ey + Math.cos(fAngle) * fLen;
+      ctx.beginPath();
+      ctx.moveTo(sx, sy);
+      ctx.lineTo(ex, ey);
+      ctx.lineTo(wx, wy);
+      ctx.stroke();
     }
 
     function drawPoseProp(pose, headX, headY, facing, fg, bg, time, drive) {
@@ -983,7 +1312,7 @@
       ctx.strokeStyle = fg;
       ctx.fillStyle = fg;
       ctx.lineWidth = 4;
-      const floatY = Math.sin(time * 5) * (2 + drive * 4);
+      const floatY = Math.sin(time * 2.5) * (2 + drive * 3);
       if (pose === 'think') {
         ctx.beginPath();
         ctx.arc(headX + facing * 52, headY - 38 + floatY * 0.3, 5, 0, Math.PI * 2);
@@ -1002,10 +1331,10 @@
         ctx.moveTo(bx - 18, by - 12); ctx.lineTo(bx - 24, by - 18);
         ctx.moveTo(bx + 18, by - 12); ctx.lineTo(bx + 24, by - 18);
         ctx.stroke();
-      } else if (pose === 'shocked') {
+      } else if (pose === 'shocked' || pose === 'head_hold') {
         ctx.font = 'bold 28px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('!!', headX + facing * 62, headY - 46 + floatY);
-      } else if (pose === 'angry') {
+        ctx.fillText(pose === 'shocked' ? '!!' : '...', headX + facing * 62, headY - 46 + floatY);
+      } else if (pose === 'angry' || pose === 'point_accuse') {
         const sx = headX - facing * 48, sy = headY - 44 + floatY;
         ctx.beginPath();
         ctx.moveTo(sx - 8, sy - 8); ctx.lineTo(sx, sy); ctx.lineTo(sx - 8, sy + 8);
@@ -1015,7 +1344,7 @@
       ctx.restore();
     }
 
-    function drawFace(hx, hy, expression, mouthOpen, facing, fg, bg) {
+    function drawFace(hx, hy, expression, mouthOpen, facing, fg, bg, time) {
       ctx.save();
       ctx.strokeStyle = fg;
       ctx.fillStyle = fg;
@@ -1025,7 +1354,16 @@
       const eyeLX = hx - 14 + look;
       const eyeRX = hx + 14 + look;
 
-      if (expression === 'surprised') {
+      const blinkCycle = time % 3.6;
+      const isBlinking = blinkCycle > 3.46 && expression !== 'surprised';
+
+      if (isBlinking) {
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(eyeLX - 6, eyeY); ctx.lineTo(eyeLX + 6, eyeY);
+        ctx.moveTo(eyeRX - 6, eyeY); ctx.lineTo(eyeRX + 6, eyeY);
+        ctx.stroke();
+      } else if (expression === 'surprised') {
         ctx.lineWidth = 3.5;
         ctx.beginPath(); ctx.arc(eyeLX, eyeY, 6, 0, Math.PI * 2); ctx.arc(eyeRX, eyeY, 6, 0, Math.PI * 2); ctx.stroke();
         ctx.beginPath(); ctx.arc(eyeLX, eyeY, 2, 0, Math.PI * 2); ctx.arc(eyeRX, eyeY, 2, 0, Math.PI * 2); ctx.fill();
@@ -1061,9 +1399,9 @@
 
       const mouthX = hx + look, mouthY = hy + 16;
       ctx.lineWidth = 3.8;
-      if (mouthOpen > 0.06) {
-        const openH = 4 + mouthOpen * 12;
-        const openW = 9 + mouthOpen * 5;
+      if (mouthOpen > 0.05) {
+        const openH = 3.5 + mouthOpen * 12;
+        const openW = 8.5 + mouthOpen * 5;
         ctx.fillStyle = fg;
         ctx.beginPath(); ctx.ellipse(mouthX, mouthY, openW, openH, 0, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = bg;
@@ -1079,36 +1417,110 @@
       ctx.restore();
     }
 
-    function drawCaption(text, speaker, w, h, fg, bg) {
+    function drawOrganizedCaptions(scene, w, h, groundY, fg, bg) {
       ctx.save();
-      const padX = 24, maxW = w - padX * 2;
-      const fontSize = Math.max(18, Math.round(w * 0.036));
+      if ('direction' in ctx) ctx.direction = 'rtl';
+
+      const areaTop = groundY + 18;
+      const areaBottom = h - 22;
+      const areaH = Math.max(100, areaBottom - areaTop);
+      const padX = Math.max(30, Math.round(w * 0.06));
+      const maxTextW = w - padX * 2 - 36;
+
+      const fontSize = clamp(Math.round(w * 0.036), 20, 32);
       ctx.font = `700 ${fontSize}px 'IBM Plex Sans Arabic', Tahoma, sans-serif`;
-      ctx.textAlign = 'center';
+
+      const allWords = scene.text.trim().split(/\s+/).filter(Boolean);
+      const wrappedLines = [];
+      let cur = '';
+      for (const word of allWords) {
+        const test = cur ? `${cur} ${word}` : word;
+        if (ctx.measureText(test).width > maxTextW && cur) {
+          wrappedLines.push(cur);
+          cur = word;
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) wrappedLines.push(cur);
+      const finalLines = wrappedLines.slice(0, 4);
+
+      const lineWords = finalLines.map((l) => l.split(/\s+/).filter(Boolean));
+      const totalWords = lineWords.reduce((sum, arr) => sum + arr.length, 0) || 1;
+
+      let visibleWordCount = totalWords;
+      if (state.isPlaying && state.captionMode === 'progressive') {
+        const dur = Math.max(0.5, (scene.endSec || 3) - (scene.startSec || 0));
+        const elapsedInScene = clamp(state.playbackTime - (scene.startSec || 0), 0, dur);
+        const progress = clamp(elapsedInScene / (dur * 0.84), 0, 1);
+        visibleWordCount = Math.max(1, Math.ceil(progress * totalWords));
+      }
+
+      const blockW = Math.min(maxTextW, Math.max(180, ...finalLines.map((l) => ctx.measureText(l).width)));
+      const lineH = Math.round(fontSize * 1.48);
+      const hasTag = state.speakerCount === 2;
+      const tagH = hasTag ? 32 : 0;
+      const cardPadY = 18;
+      const cardPadX = 24;
+      const cardW = Math.min(w - padX, blockW + cardPadX * 2);
+      const cardH = Math.min(areaH, tagH + finalLines.length * lineH + cardPadY * 2);
+      const cardX = (w - cardW) / 2;
+      const cardY = areaTop + Math.max(0, (areaH - cardH) * 0.18);
+
+      ctx.fillStyle = state.bwMode === 'white-on-black' ? 'rgba(0, 0, 0, 0.78)' : 'rgba(255, 255, 255, 0.88)';
+      roundRectPath(cardX, cardY, cardW, cardH, 16);
+      ctx.fill();
+
+      let textStartY = cardY + cardPadY;
+      if (hasTag) {
+        const tagLabel = `شخصية ${scene.speaker}`;
+        ctx.font = `600 ${Math.max(14, Math.round(fontSize * 0.60))}px 'IBM Plex Sans Arabic', Tahoma, sans-serif`;
+        const tagW = ctx.measureText(tagLabel).width + 24;
+        const tagX = w / 2 - tagW / 2;
+        ctx.fillStyle = fg;
+        roundRectPath(tagX, textStartY, tagW, 26, 13);
+        ctx.fill();
+
+        ctx.fillStyle = bg;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(tagLabel, w / 2, textStartY + 13);
+        textStartY += tagH + 4;
+      }
+
+      ctx.font = `700 ${fontSize}px 'IBM Plex Sans Arabic', Tahoma, sans-serif`;
+      ctx.fillStyle = fg;
+      ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
 
-      const label = state.speakerCount === 2 ? `شخصية ${speaker}: ${text}` : text;
-      const words = label.split(/\s+/);
-      const lines = [];
-      let cur = '';
-      for (const word of words) {
-        const test = cur ? `${cur} ${word}` : word;
-        if (ctx.measureText(test).width > maxW - 36 && cur) { lines.push(cur); cur = word; }
-        else cur = test;
+      const rightAnchor = w / 2 + blockW / 2;
+      let remaining = visibleWordCount;
+
+      for (let i = 0; i < lineWords.length; i++) {
+        if (remaining <= 0) break;
+        const wordsForThisLine = lineWords[i];
+        const take = Math.min(wordsForThisLine.length, remaining);
+        const partialText = wordsForThisLine.slice(0, take).join(' ');
+        const y = textStartY + lineH * (i + 0.45);
+        ctx.fillText(partialText, rightAnchor, y);
+        remaining -= take;
       }
-      if (cur) lines.push(cur);
-      const finalLines = lines.slice(0, 3);
 
-      const lineH = fontSize * 1.45;
-      const boxH = finalLines.length * lineH + 22;
-      const boxY = h - boxH - 28;
-      ctx.fillStyle = bg; ctx.strokeStyle = fg; ctx.lineWidth = 3;
-      ctx.fillRect(padX, boxY, maxW, boxH);
-      ctx.strokeRect(padX, boxY, maxW, boxH);
-
-      ctx.fillStyle = fg;
-      finalLines.forEach((line, idx) => ctx.fillText(line, w / 2, boxY + 14 + lineH * (idx + 0.5)));
       ctx.restore();
+    }
+
+    function roundRectPath(x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
     }
 
     function escapeHtml(str) {
@@ -1127,8 +1539,11 @@
         card.innerHTML = `
           <div class="scene-top">
             <span class="scene-num">مشهد ${idx + 1}</span>
-            <span class="scene-time-pill">${formatSec(sc.startSec)} ← ${formatSec(sc.endSec)}</span>
-            <button class="btn-xs danger" type="button" data-action="delete" data-idx="${idx}">حذف</button>
+            <div class="scene-top-actions">
+              <span class="scene-time-pill" data-pill="${idx}">${formatSec(sc.startSec)} ← ${formatSec(sc.endSec)}</span>
+              <button class="btn-xs" type="button" data-action="preview-from" data-idx="${idx}" title="تشغيل من هذا المشهد">▶ من هنا</button>
+              <button class="btn-xs danger" type="button" data-action="delete" data-idx="${idx}">حذف</button>
+            </div>
           </div>
           <textarea rows="2" data-field="text" data-idx="${idx}">${escapeHtml(sc.text)}</textarea>
           <div class="scene-meta">
@@ -1142,50 +1557,110 @@
           </div>
           <div class="scene-timing">
             <label>البداية (ثانية): <input type="number" step="0.1" min="0" value="${sc.startSec}" data-field="startSec" data-idx="${idx}" /></label>
-            <label>النهاية (ثانية): <input type="number" step="0.1" min="0.2" value="${sc.endSec}" data-field="endSec" data-idx="${idx}" /></label>
+            <label>النهاية (ثانية): <input type="number" step="0.1" min="0.4" value="${sc.endSec}" data-field="endSec" data-idx="${idx}" /></label>
           </div>
         `;
         els.scenesList.appendChild(card);
       });
-      const total = state.masterDuration > 0
-        ? state.masterDuration
-        : (state.scenes[state.scenes.length - 1]?.endSec || 0);
+      const total = state.masterDuration > 0 ? state.masterDuration : (state.scenes[state.scenes.length - 1]?.endSec || 0);
       els.totalTimeText.textContent = formatSec(total);
-      renderFrame();
+      renderFrame(0.016);
     }
 
-    function updateSpeechEnergies(activeSpeaker, isTalkingNow) {
+    function triggerSmoothPosePreview() {
+      if (state.isPlaying) return;
+      cancelAnimationFrame(previewTransitionRaf);
+      const start = performance.now();
+      let prev = start;
+      const step = (now) => {
+        if (state.isPlaying) return;
+        const dt = clamp((now - prev) / 1000, 0.005, 0.05);
+        prev = now;
+        renderFrame(dt);
+        if (now - start < 550) {
+          previewTransitionRaf = requestAnimationFrame(step);
+        }
+      };
+      previewTransitionRaf = requestAnimationFrame(step);
+    }
+
+    function updateSpeechEnergies(activeSpeaker, isTalkingNow, dt) {
       const target1 = activeSpeaker === 1 && isTalkingNow ? 1 : 0;
       const target2 = activeSpeaker === 2 && isTalkingNow ? 1 : 0;
-      state.speechEnergy1 = state.speechEnergy1 * 0.84 + target1 * 0.16;
-      state.speechEnergy2 = state.speechEnergy2 * 0.84 + target2 * 0.16;
+      const rate = clamp(1 - Math.exp(-dt * 4.5), 0.04, 0.35);
+      state.speechEnergy1 = lerp(state.speechEnergy1, target1, rate);
+      state.speechEnergy2 = lerp(state.speechEnergy2, target2, rate);
     }
 
-    async function runPlayback(forExport = false) {
+    async function handleExportComplete(rawChunks, mimeUsed, exactDurationSec) {
+      if (!rawChunks.length) {
+        setStatus('لم يتم تسجيل أي بيانات. جرّب مرة أخرى.', true);
+        return;
+      }
+      const rawType = mimeUsed || 'video/webm';
+      let finalBlob = new Blob(rawChunks, { type: rawType });
+      const durationMs = Math.max(1000, Math.round(exactDurationSec * 1000));
+
+      if (rawType.includes('webm')) {
+        finalBlob = await fixWebmDuration(finalBlob, durationMs);
+      }
+
+      const isMp4 = rawType.includes('mp4');
+      const ext = isMp4 ? 'mp4' : 'webm';
+      const fileName = `stickman-story-${Date.now()}.${ext}`;
+
+      if (lastExportedUrl) URL.revokeObjectURL(lastExportedUrl);
+      lastExportedUrl = URL.createObjectURL(finalBlob);
+      lastExportedFile = new File([finalBlob], fileName, { type: finalBlob.type });
+
+      // عرض الفيديو الجاهز مباشرة مع المدة الحقيقية
+      els.exportReadyBox.classList.add('show');
+      els.exportedDurLabel.textContent = formatSec(exactDurationSec);
+      els.exportedFormatLabel.textContent = ext.toUpperCase();
+      els.exportedVideoEl.src = lastExportedUrl;
+      els.downloadExportedLink.href = lastExportedUrl;
+      els.downloadExportedLink.download = fileName;
+      els.shareExportedBtn.hidden = !(navigator.canShare && navigator.canShare({ files: [lastExportedFile] }));
+
+      // تحميل تلقائي
+      els.downloadExportedLink.click();
+      els.activeIndicator.textContent = 'اكتمل التصدير';
+      setStatus(`✓ الفيديو جاهز بمدة ${formatSec(exactDurationSec)} (${ext.toUpperCase()}) مع الصوت والخلفية!`);
+    }
+
+    async function runPlayback(forExport = false, startOffsetSec = 0) {
+      // إذا عدّل المستخدم النص في الخانة 3، نحدّث المشاهد تلقائياً مع الحفاظ على الصوت والخلفية
+      if (state.scriptDirty && els.scriptInput.value.trim()) {
+        buildScenesFromScript();
+      }
       if (!state.scenes.length) { setStatus('أضف مشهداً واحداً على الأقل.', true); return; }
+
       await ensureAudioContext();
       stopPlayback();
 
-      stopRequested = false;
+      const token = ++playbackToken;
       state.isPlaying = true;
+      lastFrameMs = performance.now();
 
-      if (masterAudioBuffer) {
-        return runWithMasterAudio(forExport);
+      if (masterAudioBuffer && masterAudioBuffer.duration > 0.2) {
+        return runWithMasterAudio(forExport, forExport ? 0 : startOffsetSec, token);
       } else {
         if (forExport) {
-          setStatus('تنبيه: ما كاينش صوت مرفوع! جاري التصدير صامت — ارفع صوتك أولاً باش يتلصق مع الفيديو.', true);
+          setStatus('ملاحظة: ما عطيتيش صوت، غادي يتصدّر الفيديو بالمدة الزمنية للنص ديالك (يمكنك رفع صوتك بأي وقت).');
         }
-        return runSilentSimulated(forExport);
+        return runSilentSimulated(forExport, forExport ? 0 : startOffsetSec, token);
       }
     }
 
-    function runWithMasterAudio(forExport) {
-      const totalDur = masterAudioBuffer.duration;
+    function runWithMasterAudio(forExport, startOffsetSec, token) {
+      const totalDur = Math.max(0.5, masterAudioBuffer.duration);
+      const safeOffset = clamp(startOffsetSec, 0, Math.max(0, totalDur - 0.1));
+
       const source = audioCtx.createBufferSource();
       source.buffer = masterAudioBuffer;
 
       const analyser = audioCtx.createAnalyser();
-      analyser.fftSize = 256;
+      analyser.fftSize = 512;
       const dataArray = new Uint8Array(analyser.frequencyBinCount);
 
       source.connect(analyser);
@@ -1193,33 +1668,54 @@
 
       let mediaRecorder = null;
       let exportChunks = [];
+      let keepAliveOsc = null;
+      let keepAliveGain = null;
+
+      state.playbackTime = safeOffset;
+      state.activeSceneIndex = findSceneAtTime(safeOffset);
+      renderFrame(0.016);
 
       if (forExport) {
         const canvasStream = els.canvas.captureStream(30);
         const audioDest = audioCtx.createMediaStreamDestination();
         analyser.connect(audioDest);
+
+        // نبضة صامتة (Gain = 0) تضمن تدفق مسار الصوت باستمرار حتى لا ينتج المتصفح ملفاً بصفر ثانية
+        keepAliveOsc = audioCtx.createOscillator();
+        keepAliveGain = audioCtx.createGain();
+        keepAliveGain.gain.value = 0;
+        keepAliveOsc.connect(keepAliveGain);
+        keepAliveGain.connect(audioDest);
+        keepAliveOsc.start();
+
         const combined = new MediaStream([
           ...canvasStream.getVideoTracks(),
           ...audioDest.stream.getAudioTracks()
         ]);
-        const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
-          ? 'video/webm;codecs=vp9,opus'
-          : 'video/webm';
-        mediaRecorder = new MediaRecorder(combined, { mimeType: mime });
-        mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) exportChunks.push(e.data); };
-        mediaRecorder.start(100);
-        setStatus('جاري تسجيل الفيديو وتلصيق الصوت ديالك معاه (بلا موسيقى)...');
+        const mime = pickVideoMimeType();
+        mediaRecorder = mime ? new MediaRecorder(combined, { mimeType: mime, videoBitsPerSecond: 3500000 }) : new MediaRecorder(combined);
+        mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) exportChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          if (keepAliveOsc) { try { keepAliveOsc.stop(); } catch {} }
+          if (token !== playbackToken) return;
+          handleExportComplete(exportChunks, mediaRecorder.mimeType || mime, totalDur);
+        };
+        mediaRecorder.start(250);
+        setStatus(`جاري صناعة الستوري (${formatSec(totalDur)}) مع الصوت والخلفية... لا تغلق الصفحة.`);
       } else {
         setStatus('جاري تشغيل الفيديو بالصوت ديالك...');
       }
 
       currentSource = source;
-      const startTime = audioCtx.currentTime;
+      const startTime = audioCtx.currentTime - safeOffset;
       let ended = false;
 
-      const tick = () => {
-        if (ended || stopRequested) return;
-        const elapsed = Math.min(totalDur, Math.max(0, audioCtx.currentTime - startTime));
+      const tick = (nowMs) => {
+        if (ended || token !== playbackToken) return;
+        const dt = clamp((nowMs - lastFrameMs) / 1000, 0.004, 0.05);
+        lastFrameMs = nowMs;
+
+        const elapsed = clamp(audioCtx.currentTime - startTime, 0, totalDur);
         state.playbackTime = elapsed;
         els.currentTimeText.textContent = formatSec(elapsed);
 
@@ -1238,15 +1734,17 @@
           sum += v * v;
         }
         const rms = Math.sqrt(sum / dataArray.length);
-        const targetMouth = rms > 0.022 ? Math.min(1, (rms - 0.022) * 8.5) : 0;
-        state.activeMouthOpen = state.activeMouthOpen * 0.45 + targetMouth * 0.55;
-        updateSpeechEnergies(sc?.speaker || 1, state.activeMouthOpen > 0.05);
+        const targetMouth = rms > 0.020 ? clamp((rms - 0.020) * 9.0, 0, 1) : 0;
+        const mouthBlend = targetMouth > state.activeMouthOpen ? 0.55 : 0.28;
+        state.activeMouthOpen = lerp(state.activeMouthOpen, targetMouth, mouthBlend);
+        updateSpeechEnergies(sc?.speaker || 1, state.activeMouthOpen > 0.05, dt);
 
-        renderFrame();
+        renderFrame(dt);
         rafId = requestAnimationFrame(tick);
       };
 
       source.onended = () => {
+        if (token !== playbackToken) return;
         ended = true;
         cancelAnimationFrame(rafId);
         state.activeMouthOpen = 0;
@@ -1254,51 +1752,72 @@
         state.speechEnergy2 = 0;
         state.isPlaying = false;
         currentSource = null;
-        renderFrame();
+        renderFrame(0.016);
 
         if (forExport && mediaRecorder) {
           setTimeout(() => {
-            mediaRecorder.onstop = () => {
-              const blob = new Blob(exportChunks, { type: 'video/webm' });
-              const url = URL.createObjectURL(blob);
-              const a = document.createElement('a');
-              a.href = url;
-              a.download = `stickman-with-voice-${Date.now()}.webm`;
-              a.click();
-              setTimeout(() => URL.revokeObjectURL(url), 5000);
-              els.activeIndicator.textContent = 'اكتمل التصدير';
-              setStatus('✓ تم تحميل الفيديو بنجاح والصوت ديالك ملتصق فيه بالكامل!');
-            };
+            if (token !== playbackToken) return;
+            try { if (mediaRecorder.state === 'recording') mediaRecorder.requestData(); } catch {}
             if (mediaRecorder.state !== 'inactive') mediaRecorder.stop();
-          }, 120);
-        } else if (!stopRequested) {
+          }, 200);
+        } else {
           els.activeIndicator.textContent = 'انتهى التشغيل';
           setStatus('انتهت المعاينة.');
         }
       };
 
-      source.start(0);
+      source.start(0, safeOffset);
       rafId = requestAnimationFrame(tick);
     }
 
-    function runSilentSimulated(forExport) {
-      const lastEnd = state.scenes[state.scenes.length - 1]?.endSec || 6;
+    function runSilentSimulated(forExport, startOffsetSec, token) {
+      // ضمان أن مدة الفيديو لا تكون أبداً 0 ثانية
+      const rawLastEnd = state.scenes[state.scenes.length - 1]?.endSec || 0;
+      const lastEnd = Math.max(2.5, rawLastEnd);
+      const safeOffset = clamp(startOffsetSec, 0, Math.max(0, lastEnd - 0.5));
+
       let mediaRecorder = null;
       let exportChunks = [];
+      let keepAliveOsc = null;
+
+      state.playbackTime = safeOffset;
+      state.activeSceneIndex = findSceneAtTime(safeOffset);
+      renderFrame(0.016);
 
       if (forExport) {
-        const stream = els.canvas.captureStream(30);
-        mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
-        mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) exportChunks.push(e.data); };
-        mediaRecorder.start(100);
+        const canvasStream = els.canvas.captureStream(30);
+        const audioDest = audioCtx.createMediaStreamDestination();
+        keepAliveOsc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        gain.gain.value = 0;
+        keepAliveOsc.connect(gain);
+        gain.connect(audioDest);
+        keepAliveOsc.start();
+
+        const combined = new MediaStream([
+          ...canvasStream.getVideoTracks(),
+          ...audioDest.stream.getAudioTracks()
+        ]);
+        const mime = pickVideoMimeType();
+        mediaRecorder = mime ? new MediaRecorder(combined, { mimeType: mime, videoBitsPerSecond: 3500000 }) : new MediaRecorder(combined);
+        mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) exportChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          if (keepAliveOsc) { try { keepAliveOsc.stop(); } catch {} }
+          if (token !== playbackToken) return;
+          handleExportComplete(exportChunks, mediaRecorder.mimeType || mime, lastEnd);
+        };
+        mediaRecorder.start(250);
       }
 
-      const start = performance.now();
+      const start = performance.now() - safeOffset * 1000;
       const loop = (now) => {
-        if (stopRequested) {
+        if (token !== playbackToken) {
+          if (keepAliveOsc) { try { keepAliveOsc.stop(); } catch {} }
           if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
           return;
         }
+        const dt = clamp((now - lastFrameMs) / 1000, 0.004, 0.05);
+        lastFrameMs = now;
         const elapsed = (now - start) / 1000;
         state.playbackTime = elapsed;
         els.currentTimeText.textContent = formatSec(Math.min(elapsed, lastEnd));
@@ -1308,19 +1827,13 @@
           state.speechEnergy1 = 0;
           state.speechEnergy2 = 0;
           state.isPlaying = false;
-          renderFrame();
+          renderFrame(0.016);
           if (forExport && mediaRecorder) {
-            mediaRecorder.onstop = () => {
-              const blob = new Blob(exportChunks, { type: 'video/webm' });
-              const url = URL.createObjectURL(blob);
-              const a = document.createElement('a');
-              a.href = url;
-              a.download = `stickman-silent-${Date.now()}.webm`;
-              a.click();
-              setTimeout(() => URL.revokeObjectURL(url), 5000);
-              setStatus('تم تصدير الفيديو (صامت لأنك لم تضف صوتاً بعد).');
-            };
-            mediaRecorder.stop();
+            setTimeout(() => {
+              if (token !== playbackToken) return;
+              try { if (mediaRecorder.state === 'recording') mediaRecorder.requestData(); } catch {}
+              if (mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+            }, 200);
           } else {
             els.activeIndicator.textContent = 'انتهت المعاينة';
           }
@@ -1329,14 +1842,17 @@
 
         const idx = findSceneAtTime(elapsed);
         const sc = state.scenes[idx];
-        state.activeSceneIndex = idx;
+        if (idx !== state.activeSceneIndex) {
+          state.activeSceneIndex = idx;
+          els.scenesList.querySelectorAll('.scene-card').forEach((c, i) => c.classList.toggle('active-scene', i === idx));
+        }
         els.activeIndicator.textContent = `مشهد ${idx + 1} / ${state.scenes.length}`;
         const localProgress = elapsed - sc.startSec;
         const sceneDur = Math.max(0.5, sc.endSec - sc.startSec);
         const inPause = localProgress > sceneDur - 0.35;
-        state.activeMouthOpen = inPause ? 0 : Math.abs(Math.sin(elapsed * 12)) * 0.75;
-        updateSpeechEnergies(sc?.speaker || 1, !inPause);
-        renderFrame();
+        state.activeMouthOpen = inPause ? 0 : Math.abs(Math.sin(elapsed * 9.5)) * 0.72;
+        updateSpeechEnergies(sc?.speaker || 1, !inPause, dt);
+        renderFrame(dt);
         rafId = requestAnimationFrame(loop);
       };
       rafId = requestAnimationFrame(loop);
@@ -1350,8 +1866,9 @@
     }
 
     function stopPlayback() {
-      stopRequested = true;
+      playbackToken++;
       cancelAnimationFrame(rafId);
+      cancelAnimationFrame(previewTransitionRaf);
       if (currentSource) {
         try { currentSource.stop(); } catch {}
         currentSource = null;
@@ -1361,8 +1878,13 @@
       state.speechEnergy1 = 0;
       state.speechEnergy2 = 0;
       els.activeIndicator.textContent = 'متوقف';
-      renderFrame();
+      renderFrame(0.016);
     }
+
+    els.scriptInput.addEventListener('input', () => {
+      state.scriptDirty = true;
+      persistProject();
+    });
 
     els.masterAudioInput.addEventListener('change', (e) => {
       const file = e.target.files?.[0];
@@ -1386,6 +1908,13 @@
         els.recordMasterBtn.classList.add('recording');
         setStatus('جاري تسجيل الصوت ديالك... اضغط إيقاف عند الانتهاء.');
         rec.ondataavailable = (ev) => { if (ev.data.size > 0) chunks.push(ev.data); };
+        rec.onerror = () => {
+          stream.getTracks().forEach((t) => t.stop());
+          micRecorder = null;
+          els.recordMasterBtn.textContent = '🎙 تسجيل الصوت بالميكروفون';
+          els.recordMasterBtn.classList.remove('recording');
+          setStatus('حدث خطأ أثناء تسجيل الصوت.', true);
+        };
         rec.onstop = () => {
           stream.getTracks().forEach((t) => t.stop());
           els.recordMasterBtn.textContent = '🎙 تسجيل الصوت بالميكروفون';
@@ -1407,7 +1936,7 @@
       state.masterAudioDataUrl = null;
       state.masterAudioName = '';
       state.masterDuration = 0;
-      els.masterAudioBox.classList.remove('has-audio');
+      els.masterAudioBox.classList.remove('ready-box');
       els.audioStatusText.textContent = 'تم مسح الصوت. ارفع صوتاً جديداً أو سجّل بالميكروفون.';
       els.audioStatusText.classList.remove('ready');
       els.audioDurationBadge.textContent = '00:00';
@@ -1418,20 +1947,58 @@
       persistProject();
     });
 
+    els.bgImageInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onloadend = () => loadBackgroundImage(reader.result, file.name, true);
+      reader.readAsDataURL(file);
+    });
+
+    els.clearBgBtn.addEventListener('click', () => {
+      bgImageObj = null;
+      state.bgImageDataUrl = null;
+      state.bgImageName = '';
+      els.bgBox.classList.remove('ready-box');
+      els.bgStatusText.textContent = 'بلا صورة خلفية (خلفية صافية أبيض أو أسود).';
+      els.bgStatusText.classList.remove('ready');
+      els.clearBgBtn.hidden = true;
+      els.bgImageInput.value = '';
+      renderFrame(0.016);
+      persistProject();
+    });
+
+    els.bgFilterMode.addEventListener('change', (e) => {
+      state.bgFilterMode = e.target.value;
+      renderFrame(0.016);
+      persistProject();
+    });
+
+    els.bgOverlayRange.addEventListener('input', (e) => {
+      const pct = clamp(Number(e.target.value) || 0, 0, 85);
+      state.bgOverlayOpacity = pct / 100;
+      els.bgOverlayVal.textContent = `${pct}%`;
+      renderFrame(0.016);
+      persistProject();
+    });
+
     els.speakerCount.addEventListener('change', (e) => {
       state.speakerCount = Number(e.target.value);
       if (state.speakerCount === 1) state.scenes.forEach((sc) => { sc.speaker = 1; });
       renderScenesList();
+      triggerSmoothPosePreview();
       persistProject();
     });
-    els.bwMode.addEventListener('change', (e) => { state.bwMode = e.target.value; renderFrame(); persistProject(); });
+    els.bwMode.addEventListener('change', (e) => { state.bwMode = e.target.value; renderFrame(0.016); persistProject(); });
     els.aspectRatio.addEventListener('change', (e) => { state.aspectRatio = e.target.value; updateCanvasSize(); persistProject(); });
-    els.motionLevel.addEventListener('change', (e) => { state.motionLevel = e.target.value; renderFrame(); persistProject(); });
-    els.showCaptions.addEventListener('change', (e) => { state.showCaptions = e.target.checked; renderFrame(); persistProject(); });
+    els.motionLevel.addEventListener('change', (e) => { state.motionLevel = e.target.value; persistProject(); });
+    els.showCaptions.addEventListener('change', (e) => { state.showCaptions = e.target.checked; renderFrame(0.016); persistProject(); });
+    els.captionMode.addEventListener('change', (e) => { state.captionMode = e.target.value; renderFrame(0.016); persistProject(); });
 
     els.buildVideoBtn.addEventListener('click', buildScenesFromScript);
     els.refitTimingsBtn.addEventListener('click', () => {
-      fitScenesToAudioDuration();
+      if (state.scriptDirty && els.scriptInput.value.trim()) buildScenesFromScript();
+      else fitScenesToAudioDuration();
       renderScenesList();
       persistProject();
       setStatus('تم إعادة ضبط توقيت جميع المشاهد قد الصوت.');
@@ -1444,7 +2011,7 @@
       state.scenes.push({
         id: makeId(), speaker: nextSpeaker, text: 'جملة جديدة...',
         pose: 'explain', expression: 'neutral', shot: 'medium',
-        startSec: lastEnd, endSec: lastEnd + 2.5
+        startSec: Number(lastEnd.toFixed(2)), endSec: Number((lastEnd + 2.8).toFixed(2))
       });
       if (state.masterDuration > 0) fitScenesToAudioDuration();
       renderScenesList();
@@ -1455,28 +2022,73 @@
       const idx = Number(e.target.dataset.idx);
       const field = e.target.dataset.field;
       if (Number.isNaN(idx) || !field || !state.scenes[idx]) return;
-      state.scenes[idx][field] = (field === 'speaker' || field === 'startSec' || field === 'endSec')
-        ? Number(e.target.value)
-        : e.target.value;
+      const sc = state.scenes[idx];
+
+      if (field === 'speaker') {
+        sc.speaker = Number(e.target.value) === 2 ? 2 : 1;
+      } else if (field === 'startSec' || field === 'endSec') {
+        const val = Math.max(0, Number(e.target.value) || 0);
+        sc[field] = val;
+        const pill = els.scenesList.querySelector(`[data-pill="${idx}"]`);
+        if (pill) pill.textContent = `${formatSec(sc.startSec)} ← ${formatSec(sc.endSec)}`;
+        const total = state.masterDuration > 0 ? state.masterDuration : (state.scenes[state.scenes.length - 1]?.endSec || 0);
+        els.totalTimeText.textContent = formatSec(total);
+      } else {
+        sc[field] = e.target.value;
+      }
+
       state.activeSceneIndex = idx;
-      renderFrame();
+      triggerSmoothPosePreview();
       persistProject();
+    });
+
+    els.scenesList.addEventListener('change', (e) => {
+      const idx = Number(e.target.dataset.idx);
+      const field = e.target.dataset.field;
+      if (Number.isNaN(idx) || !state.scenes[idx]) return;
+      if (field === 'startSec' || field === 'endSec') {
+        const sc = state.scenes[idx];
+        if (sc.endSec <= sc.startSec + 0.1) {
+          sc.endSec = Number((sc.startSec + 0.8).toFixed(2));
+          renderScenesList();
+        }
+      }
     });
 
     els.scenesList.addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-action="delete"]');
+      const btn = e.target.closest('button[data-action]');
       if (!btn) return;
       const idx = Number(btn.dataset.idx);
-      state.scenes.splice(idx, 1);
-      if (state.activeSceneIndex >= state.scenes.length) state.activeSceneIndex = state.scenes.length - 1;
-      if (state.masterDuration > 0 && state.scenes.length) fitScenesToAudioDuration();
-      renderScenesList();
-      persistProject();
+      const action = btn.dataset.action;
+      if (action === 'delete') {
+        if (state.scenes.length <= 1) {
+          setStatus('خاص يبقى مشهد واحد على الأقل.', true);
+          return;
+        }
+        state.scenes.splice(idx, 1);
+        if (state.activeSceneIndex >= state.scenes.length) state.activeSceneIndex = state.scenes.length - 1;
+        if (state.masterDuration > 0) fitScenesToAudioDuration();
+        renderScenesList();
+        persistProject();
+      } else if (action === 'preview-from') {
+        const sc = state.scenes[idx];
+        if (sc) runPlayback(false, sc.startSec || 0);
+      }
     });
 
-    els.playBtn.addEventListener('click', () => runPlayback(false));
+    els.playBtn.addEventListener('click', () => runPlayback(false, 0));
     els.stopBtn.addEventListener('click', stopPlayback);
-    els.exportBtn.addEventListener('click', () => runPlayback(true));
+    els.exportBtn.addEventListener('click', () => runPlayback(true, 0));
+
+    els.shareExportedBtn.addEventListener('click', async () => {
+      if (!lastExportedFile || !navigator.share) return;
+      try {
+        await navigator.share({
+          title: 'ستوري ستيكمان',
+          files: [lastExportedFile]
+        });
+      } catch {}
+    });
 
     els.saveProjectBtn.addEventListener('click', () => {
       const data = {
@@ -1485,6 +2097,11 @@
         speakerCount: state.speakerCount,
         motionLevel: state.motionLevel,
         showCaptions: state.showCaptions,
+        captionMode: state.captionMode,
+        bgImageDataUrl: state.bgImageDataUrl,
+        bgImageName: state.bgImageName,
+        bgFilterMode: state.bgFilterMode,
+        bgOverlayOpacity: state.bgOverlayOpacity,
         scriptText: els.scriptInput.value,
         scenes: state.scenes,
         masterAudioDataUrl: state.masterAudioDataUrl,
@@ -1495,10 +2112,10 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `stickman-project-${Date.now()}.json`;
+      a.download = `stickman-story-project-${Date.now()}.json`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
-      setStatus('تم حفظ ملف المشروع (شامل الصوت والمشاهد) على جهازك.');
+      setStatus('تم حفظ ملف المشروع (شامل الصوت والخلفية والمشاهد) على جهازك.');
     });
 
     els.loadProjectInput.addEventListener('change', (e) => {
